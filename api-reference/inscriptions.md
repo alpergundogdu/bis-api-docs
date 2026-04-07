@@ -1,8 +1,7 @@
 ---
+title: "Inscriptions"
 description: Endpoints related to Inscription Details.
 ---
-
-# Inscriptions
 
 Endpoints' API-Key-Tier availabilities are written for each endpoint.
 
@@ -10,24 +9,26 @@ Endpoints' API-Key-Tier availabilities are written for each endpoint.
 
 ## Get Inscription Information
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/inscription/single_info_id`
+**`GET`** `https://api.bestinslot.xyz/v3/inscription/single_info_id`
 
 Returns detailed information about a specific inscription.
 
-Sample query: https://api.bestinslot.xyz/v3/inscription/single\_info\_id?inscription\_id=6d1cefe69ad686d6153bd1a6d34c6d55c6e3162cb2fac9b58a8d9d9e9fda13c6i0
+Sample query: https://api.bestinslot.xyz/v3/inscription/single_info_id?inscription_id=6d1cefe69ad686d6153bd1a6d34c6d55c6e3162cb2fac9b58a8d9d9e9fda13c6i0
 
-<mark style="color:orange;">**NOTE:**</mark> <mark style="color:orange;"></mark><mark style="color:orange;">last\_sale\_price, listing prices and collection\_floor\_price is only available on Pro Tier.</mark>
+<Note>
+last_sale_price, listing prices and collection_floor_price is only available on Pro Tier.
+</Note>
 
 #### Query Parameters
 
 | Name                                              | Type   | Description    |
 | ------------------------------------------------- | ------ | -------------- |
-| inscription\_id<mark style="color:red;">\*</mark> | string | inscription id |
+| inscription_id* | string | inscription id |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": {
@@ -80,38 +81,35 @@ Sample query: https://api.bestinslot.xyz/v3/inscription/single\_info\_id?inscrip
     "block_height": 836798
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get Batch Inscription Information
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:green;">`POST`</mark> `https://api.bestinslot.xyz/v3/inscription/batch_info`
+**`POST`** `https://api.bestinslot.xyz/v3/inscription/batch_info`
 
 Returns detailed information about several inscriptions (up to 100).
 
 Sample query:\
-url: https://api.bestinslot.xyz/v3/inscription/batch\_info\
-data: {"queries":\["0", 1, "123", 17458374, -123, 32478238472934]}\
-headers: { "Content-Type":"application/json", "x-api-key":"...." }
+url: https://api.bestinslot.xyz/v3/inscription/batch_info\
+data: &#123;"queries":["0", 1, "123", 17458374, -123, 32478238472934]&#125;\
+headers: &#123; "Content-Type":"application/json", "x-api-key":"...." &#125;
 
-<mark style="color:orange;">**NOTE:**</mark> <mark style="color:orange;"></mark><mark style="color:orange;">last\_sale\_price, listing prices and collection\_floor\_price is only available on Pro Tier.</mark>
+<Note>
+last_sale_price, listing prices and collection_floor_price is only available on Pro Tier.
+</Note>
 
 #### Request Body
 
 | Name                                      | Type       | Description                                                                                                                          |
 | ----------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| queries<mark style="color:red;">\*</mark> | JSON Array | can be a list of inscription id, inscription number or location (txid:index), however all types must be the same. Max length is 100. |
+| queries* | JSON Array | can be a list of inscription id, inscription number or location (txid:index), however all types must be the same. Max length is 100. |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -171,27 +169,22 @@ headers: { "Content-Type":"application/json", "x-api-key":"...." }
     "block_height": 804350
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get Global Inscription Information
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/inscription/global_info`
+**`GET`** `https://api.bestinslot.xyz/v3/inscription/global_info`
 
 Returns information about global inscriptions.
 
-Sample query: https://api.bestinslot.xyz/v3/inscription/global\_info
+Sample query: https://api.bestinslot.xyz/v3/inscription/global_info
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -208,73 +201,65 @@ Sample query: https://api.bestinslot.xyz/v3/inscription/global\_info
     "block_height": 804350
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Request render refresh
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/inscription/render_refresh`
+**`GET`** `https://api.bestinslot.xyz/v3/inscription/render_refresh`
 
 Requests render refresh for given inscription.
 
-Sample query: https://api.bestinslot.xyz/v3/inscription/render\_refresh?inscription\_id=8e9cdfb606db7abd839fdbc5eb1678ee60c9d6b1b008790ed1052ddadac12877i71
+Sample query: https://api.bestinslot.xyz/v3/inscription/render_refresh?inscription_id=8e9cdfb606db7abd839fdbc5eb1678ee60c9d6b1b008790ed1052ddadac12877i71
 
-<mark style="color:orange;">**NOTE:**</mark> returns `already-in-queue` or `added-to-queue`.
+<Note>
+returns `already-in-queue` or `added-to-queue`.
+</Note>
 
 #### Query Parameters
 
 | Name                                              | Type   | Description    |
 | ------------------------------------------------- | ------ | -------------- |
-| inscription\_id<mark style="color:red;">\*</mark> | string | inscription id |
+| inscription_id* | string | inscription id |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": "added-to-queue",
     "block_height": 889397
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get Inscription Activity
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/inscription/activity`
+**`GET`** `https://api.bestinslot.xyz/v3/inscription/activity`
 
 Returns ordered list of inscribes, sales and transfers of a single inscription.
 
-Sample query: https://api.bestinslot.xyz/v3/inscription/activity?inscription\_id=2f1d51c67998d981055e94dba30d3d1199aa9714049801d7cd35c72066c586abi0\&activity\_filter=7\&sort\_by=ts\&order=desc\&offset=0\&count=100
+Sample query: https://api.bestinslot.xyz/v3/inscription/activity?inscription_id=2f1d51c67998d981055e94dba30d3d1199aa9714049801d7cd35c72066c586abi0&activity_filter=7&sort_by=ts&order=desc&offset=0&count=100
 
 #### Query Parameters
 
 | Name                                               | Type   | Description                                                                                                                  |
 | -------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| sort\_by<mark style="color:red;">\*</mark>         | string | ts                                                                                                                           |
-| order<mark style="color:red;">\*</mark>            | string | asc, desc                                                                                                                    |
-| offset<mark style="color:red;">\*</mark>           | int    | 0 <= offset <= 5k                                                                                                            |
-| count<mark style="color:red;">\*</mark>            | int    | 20 <= count <= 100                                                                                                           |
-| inscription\_id<mark style="color:red;">\*</mark>  | string | inscription id                                                                                                               |
-| activity\_filter<mark style="color:red;">\*</mark> | int    | <p>1 -> inscribed<br>2 -> transferred<br>4 -> sold<br>combine with or operator (e.g. sold &#x26; transferred: 2 | 4 = 6)</p> |
+| sort_by*         | string | ts                                                                                                                           |
+| order*            | string | asc, desc                                                                                                                    |
+| offset*           | int    | 0 &lt;= offset &lt;= 5k                                                                                                            |
+| count*            | int    | 20 &lt;= count &lt;= 100                                                                                                           |
+| inscription_id*  | string | inscription id                                                                                                               |
+| activity_filter* | int    | 1 -&gt; inscribed 2 -&gt; transferred 4 -&gt; sold combine with or operator (e.g. sold & transferred: 2 | 4 = 6) |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -294,37 +279,28 @@ Sample query: https://api.bestinslot.xyz/v3/inscription/activity?inscription\_id
     "block_height": 795035
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get Inscriptions in Transaction
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/inscription/in_transaction`
+**`GET`** `https://api.bestinslot.xyz/v3/inscription/in_transaction`
 
 Returns inscription ids that move in a given transaction.
 
-Sample query: https://api.bestinslot.xyz/v3/inscription/in\_transaction?tx\_id=5c709dbe85c44935384a3d68d10f9212b1ee315bba422cb8b5944803b521a3db
+Sample query: https://api.bestinslot.xyz/v3/inscription/in_transaction?tx_id=5c709dbe85c44935384a3d68d10f9212b1ee315bba422cb8b5944803b521a3db
 
 #### Query Parameters
 
 | Name                                     | Type   | Description            |
 | ---------------------------------------- | ------ | ---------------------- |
-| tx\_id<mark style="color:red;">\*</mark> | string | Bitcoin Transaction Id |
+| tx_id* | string | Bitcoin Transaction Id |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -350,41 +326,38 @@ Sample query: https://api.bestinslot.xyz/v3/inscription/in\_transaction?tx\_id=5
     "block_height": 815901
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get Inscription Activity in Block
 
-_<mark style="color:blue;">Included in: Enterprise, Dedicated with Enterprise Endpoints</mark>_
+_Included in: Enterprise, Dedicated with Enterprise Endpoints_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/inscription/activity_on_block`
+**`GET`** `https://api.bestinslot.xyz/v3/inscription/activity_on_block`
 
-Returns the inscription activity on a given block\_height
+Returns the inscription activity on a given block_height
 
-<mark style="color:orange;">NOTE: block\_height at the response is not the queried block height. It is the final indexed block height of our indexer.</mark>
+<Note>
+block_height at the response is not the queried block height. It is the final indexed block height of our indexer.
+</Note>
 
 Sample query: \
-https://api.bestinslot.xyz/v3/inscription/activity\_on\_block?block\_height=802397
+https://api.bestinslot.xyz/v3/inscription/activity_on_block?block_height=802397
 
-https://api.bestinslot.xyz/v3/inscription/activity\_on\_block?block\_height=802397\&sort\_by=ts\&order=asc\&activity\_filter=4
+https://api.bestinslot.xyz/v3/inscription/activity_on_block?block_height=802397&sort_by=ts&order=asc&activity_filter=4
 
 #### Query Parameters
 
 | Name                                            | Type   | Description                                                                                                                  |
 | ----------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| block\_height<mark style="color:red;">\*</mark> | int    | block height, must not be bigger than current bitcoin block height                                                           |
+| block_height* | int    | block height, must not be bigger than current bitcoin block height                                                           |
 | order                                           | string | asc, desc                                                                                                                    |
-| sort\_by                                        | string | ts                                                                                                                           |
-| activity\_filter                                | int    | <p>1 -> inscribed<br>2 -> transferred<br>4 -> sold<br>combine with or operator (e.g. sold &#x26; transferred: 2 | 4 = 6)</p> |
+| sort_by                                        | string | ts                                                                                                                           |
+| activity_filter                                | int    | 1 -&gt; inscribed 2 -&gt; transferred 4 -&gt; sold combine with or operator (e.g. sold & transferred: 2 | 4 = 6) |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -408,39 +381,32 @@ https://api.bestinslot.xyz/v3/inscription/activity\_on\_block?block\_height=8023
     "block_height": 815969
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get New Inscriptions in Block
 
-_<mark style="color:blue;">Included in: Enterprise, Dedicated with Enterprise Endpoints</mark>_
+_Included in: Enterprise, Dedicated with Enterprise Endpoints_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/inscription/new_inscriptions_in_block`
+**`GET`** `https://api.bestinslot.xyz/v3/inscription/new_inscriptions_in_block`
 
-Returns the inscriptions that are inscribed in a given block\_height
+Returns the inscriptions that are inscribed in a given block_height
 
-<mark style="color:orange;">NOTE: block\_height at the response is not the queried block height. It is the final indexed block height of our indexer.</mark>
+<Note>
+block_height at the response is not the queried block height. It is the final indexed block height of our indexer.
+</Note>
 
-Sample query: https://api.bestinslot.xyz/v3/inscription/new\_inscriptions\_in\_block?block\_height=802397
+Sample query: https://api.bestinslot.xyz/v3/inscription/new_inscriptions_in_block?block_height=802397
 
 #### Query Parameters
 
 | Name                                            | Type | Description                                                        |
 | ----------------------------------------------- | ---- | ------------------------------------------------------------------ |
-| block\_height<mark style="color:red;">\*</mark> | int  | block height, must not be bigger than current bitcoin block height |
+| block_height* | int  | block height, must not be bigger than current bitcoin block height |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -495,13 +461,6 @@ Sample query: https://api.bestinslot.xyz/v3/inscription/new\_inscriptions\_in\_b
     "block_height": 804496
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
+</Tabs>

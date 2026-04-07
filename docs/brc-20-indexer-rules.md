@@ -1,8 +1,7 @@
 ---
+title: "BRC-20 Indexer Rules"
 description: Detailed rules of BRC-20 Indexing
 ---
-
-# BRC-20 Indexer Rules
 
 In order to not conflict with the current indexers, we followed [Unisat's open-source indexer](https://github.com/unisat-wallet/libbrc20-indexer) whenever necessary, also we followed all of the rules at the [official BRC-20 gitbook](https://domo-2.gitbook.io/brc-20-experiment/). In addition to these rules, we extensively checked BRC-20 tokens / token movements and cross checked it with other indexers to not have any indexing conflicts.
 
@@ -10,7 +9,7 @@ Here are the detailed indexing rules that we follow:
 
 * **Inscription must have a MIME Type of "text/plain" or "application/json".** To check this, split the mime type from ";" and check the first part without strip/trim etc.
 * Inscription must be a valid JSON (**not** JSON5)
-* JSON must have "p", "op", "tick" fields where "p"="brc-20", "op" in \["deploy", "mint", "transfer"]
+* JSON must have "p", "op", "tick" fields where "p"="brc-20", "op" in ["deploy", "mint", "transfer"]
   * If op is deploy, JSON must have a "max" field. "lim" and "dec" fields are optional. If "dec" is not set, it will be counted as 18. If "lim" is not set it will be equal to "max".
   * If op is mint or transfer, JSON must have an "amt" field.
 * **ALL NECESSARY JSON FIELDS MUST BE STRINGS.** Numbers at max, lim, amt, dec etc. are not accepted. **Extra fields which haven't been discussed here can be of any type.**
@@ -19,7 +18,7 @@ Here are the detailed indexing rules that we follow:
 * **0 for numeric fields is invalid except for "dec" field.**
 * If any decimal representation have **more decimal digits** than "dec" of ticker, the inscription will be counted as invalid **(even if the extra digits are 0)**
 * Max value of "dec" is 18.
-* Max value of any numeric field is uint64\_max.
+* Max value of any numeric field is uint64_max.
 * "tick" must be 4bytes wide (UTF-8 is accepted). "tick" is **case insensitive**, we use lowercase letters to track tickers (convert tick to lowercase before processing).
 * If a deploy, mint or transfer is **sent as fee** to miner while inscribing, it **must be ignored**
 * If a transfer is **sent as fee** in its first transfer, its amount **must be returned to sender**

@@ -1,8 +1,7 @@
 ---
+title: "Wallets"
 description: Endpoints related to Bitcoin Wallets.
 ---
-
-# Wallets
 
 Endpoints' API-Key-Tier availabilities are written for each endpoint.
 
@@ -10,63 +9,63 @@ Endpoints' API-Key-Tier availabilities are written for each endpoint.
 
 ## BTC Testnet4 Faucet (only on testnet)
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://testnet.api.bestinslot.xyz/v3/wallet/testnet_faucet`
+**`GET`** `https://testnet.api.bestinslot.xyz/v3/wallet/testnet_faucet`
 
 A testnet BTC faucet that mints 0.01 tBTC to target address.
 
 **NOTE: Limited with 10 request per 24 hours per key.**
 
-Sample query: https://testnet.api.bestinslot.xyz/v3/wallet/testnet\_faucet?address=tb1p9ts4eu2s4adgjwumdmcu9qfw0hcavrh8m54tyrd39lkk7h4940yq2dmvzx
+Sample query: https://testnet.api.bestinslot.xyz/v3/wallet/testnet_faucet?address=tb1p9ts4eu2s4adgjwumdmcu9qfw0hcavrh8m54tyrd39lkk7h4940yq2dmvzx
 
 #### Query Parameters
 
 | Name                                      | Type     | Description                    |
 | ----------------------------------------- | -------- | ------------------------------ |
-| address<mark style="color:red;">\*</mark> | `string` | Testnet Bitcoin wallet address |
+| address* | `string` | Testnet Bitcoin wallet address |
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "transfer_txid": "d32bb47c7728dbe89289694a54827ecabd8052a5e6c1475ac5a126986e79be1b"
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Get Wallet Inscriptions
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/wallet/inscriptions`
+**`GET`** `https://api.bestinslot.xyz/v3/wallet/inscriptions`
 
 Returns ordered list of inscriptions of a wallet.
 
-Sample query: https://api.bestinslot.xyz/v3/wallet/inscriptions?address=bc1p9ckplx7pesuh396he7nk0qzxrhyewd2ytrz9s2444dkl2c8gerdsrq7xjd\&sort\_by=inscr\_num\&order=desc\&offset=0\&count=2000\&exclude\_brc20=true\&cursed\_only=true
+Sample query: https://api.bestinslot.xyz/v3/wallet/inscriptions?address=bc1p9ckplx7pesuh396he7nk0qzxrhyewd2ytrz9s2444dkl2c8gerdsrq7xjd&sort_by=inscr_num&order=desc&offset=0&count=2000&exclude_brc20=true&cursed_only=true
 
-<mark style="color:orange;">**NOTE:**</mark> <mark style="color:orange;"></mark><mark style="color:orange;">last\_sale\_price is only available on Pro Tier.</mark>
+<Note>
+last_sale_price is only available on Pro Tier.
+</Note>
 
 #### Query Parameters
 
 | Name                                       | Type   | Description                                               |
 | ------------------------------------------ | ------ | --------------------------------------------------------- |
-| sort\_by<mark style="color:red;">\*</mark> | string | inscr\_num                                                |
-| order<mark style="color:red;">\*</mark>    | string | asc, desc                                                 |
-| offset<mark style="color:red;">\*</mark>   | int    | 0 <= offset                                               |
-| count<mark style="color:red;">\*</mark>    | int    | 20 <= count <= 2000                                       |
-| address<mark style="color:red;">\*</mark>  | string | bitcoin wallet address                                    |
-| exclude\_brc20                             | bool   | (optional) set to true to exclude brc-20 inscriptions     |
-| cursed\_only                               | bool   | (optional) set to true to return only cursed inscriptions |
-| collection\_slug                           | string | (optional) filter by collection slug                      |
+| sort_by* | string | inscr_num                                                |
+| order*    | string | asc, desc                                                 |
+| offset*   | int    | 0 &lt;= offset                                               |
+| count*    | int    | 20 &lt;= count &lt;= 2000                                       |
+| address*  | string | bitcoin wallet address                                    |
+| exclude_brc20                             | bool   | (optional) set to true to exclude brc-20 inscriptions     |
+| cursed_only                               | bool   | (optional) set to true to return only cursed inscriptions |
+| collection_slug                           | string | (optional) filter by collection slug                      |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -108,42 +107,37 @@ Sample query: https://api.bestinslot.xyz/v3/wallet/inscriptions?address=bc1p9ckp
     "block_height": 795034
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get Batch Wallet Inscriptions
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:green;">`POST`</mark> `https://api.bestinslot.xyz/v3/wallet/inscriptions_batch`
+**`POST`** `https://api.bestinslot.xyz/v3/wallet/inscriptions_batch`
 
 Returns ordered list of inscriptions of given wallets (up to 100 wallet).
 
 Sample query: \
-url: https://api.bestinslot.xyz/v3/wallet/inscriptions\_batch\
-data: {"addresses":\["bc1pfxhh3yh5pp4s8pf6wjthe5dwsl6nva04n8zdsw4wsnq76kpy2fsqxgse5d","bc1psrvymaz9gx4ljw0x4lpsscrsh2xy8u4yx0ru9z8spdjsgp99qchsaawzw4","bc1pqvkxuvy6cquv0x9kggy0c3skavmwh2arr22xghxae6pqwq4jk4gqw6dpu9"],"offset":0,"count":2000,"sort\_by":"inscr\_num","order":"desc"}\
-headers: { "Content-Type":"application/json", "x-api-key":"...." }
+url: https://api.bestinslot.xyz/v3/wallet/inscriptions_batch\
+data: &#123;"addresses":["bc1pfxhh3yh5pp4s8pf6wjthe5dwsl6nva04n8zdsw4wsnq76kpy2fsqxgse5d","bc1psrvymaz9gx4ljw0x4lpsscrsh2xy8u4yx0ru9z8spdjsgp99qchsaawzw4","bc1pqvkxuvy6cquv0x9kggy0c3skavmwh2arr22xghxae6pqwq4jk4gqw6dpu9"],"offset":0,"count":2000,"sort_by":"inscr_num","order":"desc"&#125;\
+headers: &#123; "Content-Type":"application/json", "x-api-key":"...." &#125;
 
 #### Query Parameters
 
 | Name                                        | Type             | Description                                                          |
 | ------------------------------------------- | ---------------- | -------------------------------------------------------------------- |
-| sort\_by                                    | string           | (optional) inscr\_num                                                |
+| sort_by                                    | string           | (optional) inscr_num                                                |
 | order                                       | string           | (optional) asc, desc (default: desc)                                 |
-| offset<mark style="color:red;">\*</mark>    | int              | 0 <= offset                                                          |
-| count<mark style="color:red;">\*</mark>     | int              | 20 <= count <= 2000                                                  |
-| addresses<mark style="color:red;">\*</mark> | array of strings | bitcoin wallet addresses                                             |
-| exclude\_brc20                              | string           | (optional) set to "true" (string) to exclude brc-20 inscriptions     |
-| cursed\_only                                | string           | (optional) set to "true" (string) to return only cursed inscriptions |
+| offset*    | int              | 0 &lt;= offset                                                          |
+| count*     | int              | 20 &lt;= count &lt;= 2000                                                  |
+| addresses* | array of strings | bitcoin wallet addresses                                             |
+| exclude_brc20                              | string           | (optional) set to "true" (string) to exclude brc-20 inscriptions     |
+| cursed_only                                | string           | (optional) set to "true" (string) to return only cursed inscriptions |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -195,33 +189,33 @@ headers: { "Content-Type":"application/json", "x-api-key":"...." }
     "block_height": 849817
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Get Wallet Collections
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/wallet/collections`
+**`GET`** `https://api.bestinslot.xyz/v3/wallet/collections`
 
 Returns ordered list of collections of a wallet.
 
-Sample query: https://api.bestinslot.xyz/v3/wallet/collections?address=bc1pp5xk5dxklrfxk4yzdkel09yeqqczk5s3425zg9fj6p8qpm8axdes94yhu7\&sort\_by=inscription\_count\&order=desc
+Sample query: https://api.bestinslot.xyz/v3/wallet/collections?address=bc1pp5xk5dxklrfxk4yzdkel09yeqqczk5s3425zg9fj6p8qpm8axdes94yhu7&sort_by=inscription_count&order=desc
 
-<mark style="color:orange;">**NOTE:**</mark> <mark style="color:orange;"></mark><mark style="color:orange;">last\_sale\_price is only available on Pro Tier.</mark>
+<Note>
+last_sale_price is only available on Pro Tier.
+</Note>
 
 #### Query Parameters
 
 | Name                                       | Type   | Description              |
 | ------------------------------------------ | ------ | ------------------------ |
-| sort\_by<mark style="color:red;">\*</mark> | string | slug, inscription\_count |
-| order<mark style="color:red;">\*</mark>    | string | asc, desc                |
-| address<mark style="color:red;">\*</mark>  | string | bitcoin wallet address   |
+| sort_by* | string | slug, inscription_count |
+| order*    | string | asc, desc                |
+| address*  | string | bitcoin wallet address   |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -269,33 +263,28 @@ Sample query: https://api.bestinslot.xyz/v3/wallet/collections?address=bc1pp5xk5
     "block_height": 889397
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get Wallet Verified Sats
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/wallet/sats_names`
+**`GET`** `https://api.bestinslot.xyz/v3/wallet/sats_names`
 
 Returns list of verified sats names of a wallet.
 
-Sample query: https://api.bestinslot.xyz/v3/wallet/sats\_names?address=bc1p4wj6n9c80zvrjwq3lke2n8esuv8rzw6ch0jlqfrlpanlyn3ftx2s6dgwec
+Sample query: https://api.bestinslot.xyz/v3/wallet/sats_names?address=bc1p4wj6n9c80zvrjwq3lke2n8esuv8rzw6ch0jlqfrlpanlyn3ftx2s6dgwec
 
 #### Query Parameters
 
 | Name                                      | Type   | Description            |
 | ----------------------------------------- | ------ | ---------------------- |
-| address<mark style="color:red;">\*</mark> | string | bitcoin wallet address |
+| address* | string | bitcoin wallet address |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -309,37 +298,32 @@ Sample query: https://api.bestinslot.xyz/v3/wallet/sats\_names?address=bc1p4wj6n
     "block_height": 795034
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get Wallet Listings
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/wallet/listings`
+**`GET`** `https://api.bestinslot.xyz/v3/wallet/listings`
 
 Returns ordered list of listings of a bitcoin wallet.
 
-Sample query: https://api.bestinslot.xyz/v3/wallet/listings?address=bc1par0t76nmjf55wp0rpzu58p97mzz6tf3cd67js077a2qx5ez8knlqfnccjq\&sort\_by=min\_price\&order=asc\&offset=0\&count=100
+Sample query: https://api.bestinslot.xyz/v3/wallet/listings?address=bc1par0t76nmjf55wp0rpzu58p97mzz6tf3cd67js077a2qx5ez8knlqfnccjq&sort_by=min_price&order=asc&offset=0&count=100
 
 #### Query Parameters
 
 | Name                                       | Type   | Description                                                                                                                                           |
 | ------------------------------------------ | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| sort\_by<mark style="color:red;">\*</mark> | string | min\_price, ordswap\_price, magiceden\_price, ordinalswallet\_price, gammaio\_price, odynals\_price, unisat\_price, ordinalsmarket\_price, okx\_price |
-| order<mark style="color:red;">\*</mark>    | string | asc, desc                                                                                                                                             |
-| offset<mark style="color:red;">\*</mark>   | int    | 0 <= offset <= 5k                                                                                                                                     |
-| count<mark style="color:red;">\*</mark>    | int    | 20 <= count <= 100                                                                                                                                    |
-| address<mark style="color:red;">\*</mark>  | string | bitcoin wallet address                                                                                                                                |
+| sort_by* | string | min_price, ordswap_price, magiceden_price, ordinalswallet_price, gammaio_price, odynals_price, unisat_price, ordinalsmarket_price, okx_price |
+| order*    | string | asc, desc                                                                                                                                             |
+| offset*   | int    | 0 &lt;= offset &lt;= 5k                                                                                                                                     |
+| count*    | int    | 20 &lt;= count &lt;= 100                                                                                                                                    |
+| address*  | string | bitcoin wallet address                                                                                                                                |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -362,42 +346,33 @@ Sample query: https://api.bestinslot.xyz/v3/wallet/listings?address=bc1par0t76nm
     "block_height": 795035
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get Wallet Activity (Inscriptions Only)
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/wallet/activity`
+**`GET`** `https://api.bestinslot.xyz/v3/wallet/activity`
 
 Returns ordered list of inscribes, sales and transfers of a bitcoin wallet.
 
-Sample query: https://api.bestinslot.xyz/v3/wallet/activity?address=bc1par0t76nmjf55wp0rpzu58p97mzz6tf3cd67js077a2qx5ez8knlqfnccjq\&activity\_filter=7\&sort\_by=ts\&order=desc\&offset=0\&count=100
+Sample query: https://api.bestinslot.xyz/v3/wallet/activity?address=bc1par0t76nmjf55wp0rpzu58p97mzz6tf3cd67js077a2qx5ez8knlqfnccjq&activity_filter=7&sort_by=ts&order=desc&offset=0&count=100
 
 #### Query Parameters
 
 | Name                                               | Type   | Description                                                                                                                  |
 | -------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| sort\_by<mark style="color:red;">\*</mark>         | string | ts                                                                                                                           |
-| order<mark style="color:red;">\*</mark>            | string | asc, desc                                                                                                                    |
-| offset<mark style="color:red;">\*</mark>           | int    | 0 <= offset <= 5k                                                                                                            |
-| count<mark style="color:red;">\*</mark>            | int    | 20 <= count <= 100                                                                                                           |
-| address<mark style="color:red;">\*</mark>          | string | bitcoin wallet address                                                                                                       |
-| activity\_filter<mark style="color:red;">\*</mark> | int    | <p>1 -> inscribed<br>2 -> transferred<br>4 -> sold<br>combine with or operator (e.g. sold &#x26; transferred: 2 | 4 = 6)</p> |
+| sort_by*         | string | ts                                                                                                                           |
+| order*            | string | asc, desc                                                                                                                    |
+| offset*           | int    | 0 &lt;= offset &lt;= 5k                                                                                                            |
+| count*            | int    | 20 &lt;= count &lt;= 100                                                                                                           |
+| address*          | string | bitcoin wallet address                                                                                                       |
+| activity_filter* | int    | 1 -&gt; inscribed 2 -&gt; transferred 4 -&gt; sold combine with or operator (e.g. sold & transferred: 2 | 4 = 6) |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -417,24 +392,15 @@ Sample query: https://api.bestinslot.xyz/v3/wallet/activity?address=bc1par0t76nm
     "block_height": 795035
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get Wallet Global Activity (Inscriptions, BRC20 and Runes)
 
-_<mark style="color:blue;">Included in: Dedicated</mark>_
+_Included in: Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/wallet/global_activity`
+**`GET`** `https://api.bestinslot.xyz/v3/wallet/global_activity`
 
 Returns ordered list of inscription, brc20 and runes activities of bitcoin wallet.\
 This endpoint is the combined view of: `/v3/wallet/activity`, `/v3/brc20/wallet_activity` and `/v3/runes/wallet_activity`
@@ -491,21 +457,21 @@ For runes events response structure, please check `/v3/runes/wallet_activity` en
 
 Since a single runes transaction can have a lot of runes events, if the last runes event does not fit into count, the endpoint will return all events in the tx anyway. So, the response may have more elements than count.
 
-Sample query: https://api.bestinslot.xyz/v3/wallet/global\_activity?address=bc1pg7j3rwqnjfsrj66gcgtfx99c6l3vnrs9v7arx3kpjmh9ukmv47wq0jdgg0\&sort\_by=ts\&order=desc\&count=500\&cursor=384298391\_\_14396391
+Sample query: https://api.bestinslot.xyz/v3/wallet/global_activity?address=bc1pg7j3rwqnjfsrj66gcgtfx99c6l3vnrs9v7arx3kpjmh9ukmv47wq0jdgg0&sort_by=ts&order=desc&count=500&cursor=384298391__14396391
 
 #### Query Parameters
 
 | Name                                       | Type     | Description                                                |
 | ------------------------------------------ | -------- | ---------------------------------------------------------- |
-| sort\_by<mark style="color:red;">\*</mark> | `string` | ts                                                         |
-| order<mark style="color:red;">\*</mark>    | `string` | asc, desc                                                  |
-| count<mark style="color:red;">\*</mark>    | `int`    | 20 <= count <= 500                                         |
-| address<mark style="color:red;">\*</mark>  | `string` | bitcoin wallet address                                     |
-| runes\_filter\_only\_wallet                | `string` | (optional) "true" or "false"                               |
+| sort_by* | `string` | ts                                                         |
+| order*    | `string` | asc, desc                                                  |
+| count*    | `int`    | 20 &lt;= count &lt;= 500                                         |
+| address*  | `string` | bitcoin wallet address                                     |
+| runes_filter_only_wallet                | `string` | (optional) "true" or "false"                               |
 | cursor                                     | `string` | to continue fetching data, use the cursor on last response |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": {
@@ -587,18 +553,16 @@ Sample query: https://api.bestinslot.xyz/v3/wallet/global\_activity?address=bc1p
     "block_height": 847622
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Get Wallet Metadata
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/wallet/metadata`
+**`GET`** `https://api.bestinslot.xyz/v3/wallet/metadata`
 
-Returns inscription\_count, nonbrc20\_inscription\_count and last\_transfer\_block\_height for a given wallet address.
+Returns inscription_count, nonbrc20_inscription_count and last_transfer_block_height for a given wallet address.
 
 Sample query: https://api.bestinslot.xyz/v3/wallet/metadata?address=bc1p4wj6n9c80zvrjwq3lke2n8esuv8rzw6ch0jlqfrlpanlyn3ftx2s6dgwec
 
@@ -606,10 +570,10 @@ Sample query: https://api.bestinslot.xyz/v3/wallet/metadata?address=bc1p4wj6n9c8
 
 | Name                                      | Type   | Description            |
 | ----------------------------------------- | ------ | ---------------------- |
-| address<mark style="color:red;">\*</mark> | string | bitcoin wallet address |
+| address* | string | bitcoin wallet address |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": {
@@ -620,9 +584,6 @@ Sample query: https://api.bestinslot.xyz/v3/wallet/metadata?address=bc1p4wj6n9c8
     "block_height": 801647
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
+</Tabs>

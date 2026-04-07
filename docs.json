@@ -1,0 +1,61 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Best in Slot",
+  "favicon": "/favicon.png",
+  "colors": {
+    "primary": "#F7931A",
+    "light": "#F7931A",
+    "dark": "#F7931A"
+  },
+  "appearance": {
+    "default": "dark"
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": ["docs/introduction"]
+          },
+          {
+            "group": "Resources",
+            "pages": [
+              "docs/brc-20-indexer-rules",
+              "docs/terms-of-service"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/overview",
+              "api-reference/api-changelog",
+              "api-reference/constants"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api-reference/mempool",
+              "api-reference/collections",
+              "api-reference/wallets",
+              "api-reference/inscriptions",
+              "api-reference/sats-names",
+              "api-reference/brc-20",
+              "api-reference/runes",
+              "api-reference/bitmap",
+              "api-reference/bip-322"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

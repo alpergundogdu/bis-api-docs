@@ -1,11 +1,13 @@
-# Constants
+---
+title: "Constants"
+---
 
-### marketplace\_type
+### marketplace_type
 
 * magiceden
 * ordinals.market
 * gamma.io
-* ordinals\_wallet
+* ordinals_wallet
 * ordswap
 * openordex
 * okx
