@@ -4,7 +4,7 @@ title: "Terms of Service"
 
 **Last Updated: 24.05.2024**
 
-Welcome to Best in Slot API! By accessing or using our website located at [https://bestinslot.xyz/api/ ](https://bestinslot.xyz/api/)(the “Website"), or any services, applications, and APIs made available by Best in Slot (collectively, the "Best in Slot"), Client agrees to be bound by these Terms of Service ("Terms").
+Welcome to Best in Slot API! By accessing or using our website located at [https://bestinslot.xyz/](https://bestinslot.xyz/) (the “Website"), or any services, applications, and APIs made available by Best in Slot (collectively, the "Best in Slot"), Client agrees to be bound by these Terms of Service ("Terms").
 
 1. **Acceptance of Terms**
 
