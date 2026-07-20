@@ -12,7 +12,7 @@ title: "Overview"
 
 ### Rate Limiting
 
-There are 4 API-Key categories: `Basic`, `Pro`, `Enterprise` and `Dedicated`. Some endpoints are only available in some plans. Rate limit categories can be found on [bestinslot.xyz/api](https://bestinslot.xyz/api/). Free plan and trial key are rate limited with daily limits, all other plans uses monthly limits. All plans require an API-Key so even if you want to use our free plan or trial plan, you should contact us via [this form](https://coda.io/form/Best-in-Slot-API-Request-Form_dbtfCuBhaEy).
+There were 4 API-Key categories: `Basic`, `Pro`, `Enterprise` and `Dedicated`. Some endpoints were only available in some plans. Free plan and trial keys were rate limited with daily limits, all other plans used monthly limits. New API keys are no longer issued.
 
 Endpoints' API-Key-Tier availabilities are written for each endpoint in documentation.
 
