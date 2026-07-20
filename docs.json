@@ -57,5 +57,13 @@
         ]
       }
     ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "OPI on GitHub",
+        "href": "https://github.com/bestinslot-xyz/OPI"
+      }
+    ]
   }
 }

@@ -3,6 +3,10 @@ title: "Runes"
 description: Endpoints related to Runes Protocol.
 ---
 
+<Warning>
+  **Retired.** These endpoints are no longer served. Run [OPI](https://github.com/bestinslot-xyz/OPI) instead — see the [introduction](/docs/introduction). Kept for historical reference.
+</Warning>
+
 Endpoints' API-Key-Tier availabilities are written for each endpoint.
 
 **To use on testnet4/signet, use your current api-key and send the request to `https://testnet.api.bestinslot.xyz` / `https://signet_api.bestinslot.xyz`**

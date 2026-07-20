@@ -2,6 +2,14 @@
 title: "Overview"
 ---
 
+<Warning>
+  **This API has been retired.** The hosted endpoints at `api.bestinslot.xyz` are no longer operated, and new API keys are not being issued.
+
+  Run [OPI (Open Protocol Indexer)](https://github.com/bestinslot-xyz/OPI) instead — our open-source, self-hosted indexer for BRC-20, Bitmap and SNS, with a REST API per module. See the [introduction](/docs/introduction) for what it covers and what you need to run it.
+
+  The pages below are kept online for historical reference only.
+</Warning>
+
 ### Rate Limiting
 
 There are 4 API-Key categories: `Basic`, `Pro`, `Enterprise` and `Dedicated`. Some endpoints are only available in some plans. Rate limit categories can be found on [bestinslot.xyz/api](https://bestinslot.xyz/api/). Free plan and trial key are rate limited with daily limits, all other plans uses monthly limits. All plans require an API-Key so even if you want to use our free plan or trial plan, you should contact us via [this form](https://coda.io/form/Best-in-Slot-API-Request-Form_dbtfCuBhaEy).
@@ -50,4 +58,4 @@ To use our full API running on Bitcoin Testnet4 or Signet, just use `https://tes
 - [Runes](/api-reference/runes)
 - [Bitmap](/api-reference/bitmap)
 - [BIP-322](/api-reference/bip-322)
-- [Changelog](/api-reference/changelog)
+- [Changelog](/api-reference/api-changelog)

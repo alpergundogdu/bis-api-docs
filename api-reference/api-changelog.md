@@ -2,6 +2,15 @@
 title: "API Changelog"
 ---
 
+<Warning>
+  **Retired.** These endpoints are no longer served. Run [OPI](https://github.com/bestinslot-xyz/OPI) instead — see the [introduction](/docs/introduction). Kept for historical reference.
+</Warning>
+
+## 20/Jul/2026
+
+* The hosted Ordinals API has been **retired**. Endpoints under `api.bestinslot.xyz`, `testnet.api.bestinslot.xyz` and `signet_api.bestinslot.xyz` are no longer served, and new API keys are not being issued.
+* Users should self-host [OPI (Open Protocol Indexer)](https://github.com/bestinslot-xyz/OPI), which indexes BRC-20, Bitmap and SNS and exposes a REST API per module. See the [introduction](/docs/introduction).
+
 ## 25/Mar/2025
 
 * Removed all offset and count limits from dedicated servers.

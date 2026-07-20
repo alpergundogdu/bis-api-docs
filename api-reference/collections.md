@@ -3,6 +3,10 @@ title: "Collections"
 description: Endpoints related to Ordinals Collections.
 ---
 
+<Warning>
+  **Retired.** These endpoints are no longer served. Run [OPI](https://github.com/bestinslot-xyz/OPI) instead — see the [introduction](/docs/introduction). Kept for historical reference.
+</Warning>
+
 Endpoints' API-Key-Tier availabilities are written for each endpoint.
 
 **NOTE:** sub1k and sub10k meta-collection information can be retrieved by using these as slug.
