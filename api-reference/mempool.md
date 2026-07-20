@@ -1,8 +1,11 @@
 ---
+title: "Mempool"
 description: Endpoints related to Bitcoin Mempool & UTXOs.
 ---
 
-# Mempool
+<Warning>
+  **Retired.** These endpoints are no longer served. Run [OPI](https://github.com/bestinslot-xyz/OPI) instead — see the [introduction](/docs/introduction). Kept for historical reference.
+</Warning>
 
 Endpoints' API-Key-Tier availabilities are written for each endpoint.
 
@@ -10,24 +13,26 @@ Endpoints' API-Key-Tier availabilities are written for each endpoint.
 
 ## Get All UTXOs of Bitcoin Wallet
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/mempool/all_utxos_of_wallet`
+**`GET`** `https://api.bestinslot.xyz/v3/mempool/all_utxos_of_wallet`
 
 Returns all UTXOs of a given wallet with inscription and runes information.
 
-Sample query: https://api.bestinslot.xyz/v3/mempool/all\_utxos\_of\_wallet?wallet\_addr=bc1qvhl8k0xu0stk956tjqx6q5ujp6tdyh24v7eumn
+Sample query: https://api.bestinslot.xyz/v3/mempool/all_utxos_of_wallet?wallet_addr=bc1qvhl8k0xu0stk956tjqx6q5ujp6tdyh24v7eumn
 
-<mark style="color:orange;">**NOTE: Unconfirmed UTXOs block\_height is returned as null**</mark>
+<Warning>
+Unconfirmed UTXOs block_height is returned as null
+</Warning>
 
 #### Query Parameters
 
 | Name                                           | Type     | Description            |
 | ---------------------------------------------- | -------- | ---------------------- |
-| wallet\_addr<mark style="color:red;">\*</mark> | `string` | Bitcoin wallet address |
+| wallet_addr* | `string` | Bitcoin wallet address |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -76,31 +81,31 @@ Sample query: https://api.bestinslot.xyz/v3/mempool/all\_utxos\_of\_wallet?walle
     "block_height": 863641
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Get Cardinal UTXOs of Bitcoin Wallet
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/mempool/cardinal_utxos_of_wallet`
+**`GET`** `https://api.bestinslot.xyz/v3/mempool/cardinal_utxos_of_wallet`
 
 Returns cardinal UTXOs of a given wallet.
 
-Sample query: https://api.bestinslot.xyz/v3/mempool/cardinal\_utxos\_of\_wallet?wallet\_addr=bc1qvhl8k0xu0stk956tjqx6q5ujp6tdyh24v7eumn
+Sample query: https://api.bestinslot.xyz/v3/mempool/cardinal_utxos_of_wallet?wallet_addr=bc1qvhl8k0xu0stk956tjqx6q5ujp6tdyh24v7eumn
 
-<mark style="color:orange;">**NOTE: Unconfirmed UTXOs block\_height is returned as null**</mark>
+<Warning>
+Unconfirmed UTXOs block_height is returned as null
+</Warning>
 
 #### Query Parameters
 
 | Name                                           | Type     | Description            |
 | ---------------------------------------------- | -------- | ---------------------- |
-| wallet\_addr<mark style="color:red;">\*</mark> | `string` | Bitcoin wallet address |
+| wallet_addr* | `string` | Bitcoin wallet address |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -125,31 +130,31 @@ Sample query: https://api.bestinslot.xyz/v3/mempool/cardinal\_utxos\_of\_wallet?
     "block_height": 863642
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Get Ordinal UTXOs of Bitcoin Wallet
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/mempool/ordinal_utxos_of_wallet`
+**`GET`** `https://api.bestinslot.xyz/v3/mempool/ordinal_utxos_of_wallet`
 
 Returns ordinal UTXOs of a given wallet with inscription.
 
-Sample query: https://api.bestinslot.xyz/v3/mempool/ordinal\_utxos\_of\_wallet?wallet\_addr=bc1qvhl8k0xu0stk956tjqx6q5ujp6tdyh24v7eumn
+Sample query: https://api.bestinslot.xyz/v3/mempool/ordinal_utxos_of_wallet?wallet_addr=bc1qvhl8k0xu0stk956tjqx6q5ujp6tdyh24v7eumn
 
-<mark style="color:orange;">**NOTE: Unconfirmed UTXOs block\_height is returned as null**</mark>
+<Warning>
+Unconfirmed UTXOs block_height is returned as null
+</Warning>
 
 #### Query Parameters
 
 | Name                                           | Type     | Description            |
 | ---------------------------------------------- | -------- | ---------------------- |
-| wallet\_addr<mark style="color:red;">\*</mark> | `string` | Bitcoin wallet address |
+| wallet_addr* | `string` | Bitcoin wallet address |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -178,31 +183,31 @@ Sample query: https://api.bestinslot.xyz/v3/mempool/ordinal\_utxos\_of\_wallet?w
     "block_height": 863642
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Get Runic UTXOs of Bitcoin Wallet
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/mempool/runic_utxos_of_wallet`
+**`GET`** `https://api.bestinslot.xyz/v3/mempool/runic_utxos_of_wallet`
 
 Returns runic UTXOs of a given wallet with runes information.
 
-Sample query: https://api.bestinslot.xyz/v3/mempool/runic\_utxos\_of\_wallet?wallet\_addr=bc1qvhl8k0xu0stk956tjqx6q5ujp6tdyh24v7eumn
+Sample query: https://api.bestinslot.xyz/v3/mempool/runic_utxos_of_wallet?wallet_addr=bc1qvhl8k0xu0stk956tjqx6q5ujp6tdyh24v7eumn
 
-<mark style="color:orange;">**NOTE: Unconfirmed UTXOs block\_height is returned as null**</mark>
+<Warning>
+Unconfirmed UTXOs block_height is returned as null
+</Warning>
 
 #### Query Parameters
 
 | Name                                           | Type     | Description            |
 | ---------------------------------------------- | -------- | ---------------------- |
-| wallet\_addr<mark style="color:red;">\*</mark> | `string` | Bitcoin wallet address |
+| wallet_addr* | `string` | Bitcoin wallet address |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -231,29 +236,27 @@ Sample query: https://api.bestinslot.xyz/v3/mempool/runic\_utxos\_of\_wallet?wal
     "block_height": 863642
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Get Cardinal Balance of Bitcoin Wallet
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/mempool/cardinal_balance_of_wallet`
+**`GET`** `https://api.bestinslot.xyz/v3/mempool/cardinal_balance_of_wallet`
 
 Returns cardinal balance of a given wallet.
 
-Sample query: https://api.bestinslot.xyz/v3/mempool/cardinal\_balance\_of\_wallet?wallet\_addr=bc1qvhl8k0xu0stk956tjqx6q5ujp6tdyh24v7eumn
+Sample query: https://api.bestinslot.xyz/v3/mempool/cardinal_balance_of_wallet?wallet_addr=bc1qvhl8k0xu0stk956tjqx6q5ujp6tdyh24v7eumn
 
 #### Query Parameters
 
 | Name                                           | Type     | Description            |
 | ---------------------------------------------- | -------- | ---------------------- |
-| wallet\_addr<mark style="color:red;">\*</mark> | `string` | Bitcoin wallet address |
+| wallet_addr* | `string` | Bitcoin wallet address |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": {
@@ -263,25 +266,21 @@ Sample query: https://api.bestinslot.xyz/v3/mempool/cardinal\_balance\_of\_walle
     "block_height": 863642
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Get All Cardinal UTXOs in Mempool
 
-_<mark style="color:blue;">Included in: Dedicated</mark>_
+_Included in: Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/mempool/all_cardinal_utxos`
+**`GET`** `https://api.bestinslot.xyz/v3/mempool/all_cardinal_utxos`
 
 Returns all cardinal UTXOs in Mempool.
 
-Sample query: https://api.bestinslot.xyz/v3/mempool/all\_cardinal\_utxos
+Sample query: https://api.bestinslot.xyz/v3/mempool/all_cardinal_utxos
 
-
-
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -306,23 +305,21 @@ Sample query: https://api.bestinslot.xyz/v3/mempool/all\_cardinal\_utxos
     "block_height": 889388
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Get All Ordinal UTXOs in Mempool
 
-_<mark style="color:blue;">Included in: Dedicated</mark>_
+_Included in: Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/mempool/all_ordinal_utxos`
+**`GET`** `https://api.bestinslot.xyz/v3/mempool/all_ordinal_utxos`
 
 Returns all Ordinal UTXOs in Mempool.
 
-Sample query: https://api.bestinslot.xyz/v3/mempool/all\_ordinal\_utxos
+Sample query: https://api.bestinslot.xyz/v3/mempool/all_ordinal_utxos
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -351,23 +348,21 @@ Sample query: https://api.bestinslot.xyz/v3/mempool/all\_ordinal\_utxos
     "block_height": 889388
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Get All Runic UTXOs in Mempool
 
-_<mark style="color:blue;">Included in: Dedicated</mark>_
+_Included in: Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/mempool/all_runic_utxos`
+**`GET`** `https://api.bestinslot.xyz/v3/mempool/all_runic_utxos`
 
 Returns all Runic UTXOs in Mempool.
 
-Sample query: https://api.bestinslot.xyz/v3/mempool/all\_runic\_utxos
+Sample query: https://api.bestinslot.xyz/v3/mempool/all_runic_utxos
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -396,23 +391,21 @@ Sample query: https://api.bestinslot.xyz/v3/mempool/all\_runic\_utxos
     "block_height": 889388
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Get All Runes Events in Mempool
 
-_<mark style="color:blue;">Included in: Dedicated</mark>_
+_Included in: Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/mempool/all_runes_events`
+**`GET`** `https://api.bestinslot.xyz/v3/mempool/all_runes_events`
 
 Returns all Runes Events in Mempool.
 
-Sample query: https://api.bestinslot.xyz/v3/mempool/all\_runes\_events
+Sample query: https://api.bestinslot.xyz/v3/mempool/all_runes_events
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -434,5 +427,5 @@ Sample query: https://api.bestinslot.xyz/v3/mempool/all\_runes\_events
     "block_height": 889389
 }
 ```
-{% endtab %}
-{% endtabs %}
+</Tab>
+</Tabs>

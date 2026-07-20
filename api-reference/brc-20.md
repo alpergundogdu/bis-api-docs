@@ -1,8 +1,11 @@
 ---
+title: "BRC-20"
 description: Endpoints related to BRC-20 Protocol.
 ---
 
-# BRC-20
+<Warning>
+  **Retired.** These endpoints are no longer served. Run [OPI](https://github.com/bestinslot-xyz/OPI) instead — see the [introduction](/docs/introduction). Kept for historical reference.
+</Warning>
 
 Endpoints' API-Key-Tier availabilities are written for each endpoint.
 
@@ -10,25 +13,27 @@ Endpoints' API-Key-Tier availabilities are written for each endpoint.
 
 ## BRC-20 Balances of Wallet
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/brc20/wallet_balances`
+**`GET`** `https://api.bestinslot.xyz/v3/brc20/wallet_balances`
 
 Returns BRC-20 token balances of a bitcoin wallet.
 
-Sample query: https://api.bestinslot.xyz/v3/brc20/wallet\_balances?address=bc1pgmtxez2cnp3wk5q52wjcakrkqqfxukgmannrtttm4kq64q53qw7qw44juz
+Sample query: https://api.bestinslot.xyz/v3/brc20/wallet_balances?address=bc1pgmtxez2cnp3wk5q52wjcakrkqqfxukgmannrtttm4kq64q53qw7qw44juz
 
-<mark style="color:orange;">**NOTE:**</mark> <mark style="color:orange;"></mark><mark style="color:orange;">min\_listed\_unit\_price is only available on Pro Tier.</mark>
+<Note>
+min_listed_unit_price is only available on Pro Tier.
+</Note>
 
 #### Query Parameters
 
 | Name                                      | Type   | Description                                                |
 | ----------------------------------------- | ------ | ---------------------------------------------------------- |
-| address<mark style="color:red;">\*</mark> | string | bitcoin wallet address                                     |
+| address* | string | bitcoin wallet address                                     |
 | ticker                                    | string | (optional) Filter reponse to only show the selected ticker |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -60,39 +65,36 @@ Sample query: https://api.bestinslot.xyz/v3/brc20/wallet\_balances?address=bc1pg
     "block_height": 795037
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get BRC-20 Tickers
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/brc20/tickers`
+**`GET`** `https://api.bestinslot.xyz/v3/brc20/tickers`
 
 Returns ordered list of brc-20 tickers with detailed information about them.
 
-Sample query: https://api.bestinslot.xyz/v3/brc20/tickers?sort\_by=remaining\_supply\&order=asc\&offset=0\&count=100\&minting\_status=not\_complete
+Sample query: https://api.bestinslot.xyz/v3/brc20/tickers?sort_by=remaining_supply&order=asc&offset=0&count=100&minting_status=not_complete
 
-<mark style="color:orange;">**NOTE:**</mark> <mark style="color:orange;"></mark><mark style="color:orange;">min\_listed\_unit\_price, listed\_supply, marketcap and total\_sale\_info is only available on Pro Tier.</mark>
+<Note>
+min_listed_unit_price, listed_supply, marketcap and total_sale_info is only available on Pro Tier.
+</Note>
 
 #### Query Parameters
 
 | Name                                       | Type   | Description                                                                                                                                                                                                                                                                                                 |
 | ------------------------------------------ | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| sort\_by<mark style="color:red;">\*</mark> | string | <p>deploy_ts, max_supply, burned_supply, minted_supply, remaining_supply, holder_count, tx_count, mint_progress<br><br>PRO TIER:<br>min_listed_unit_price, min_listed_unit_price_ordinalswallet, min_listed_unit_price_unisat, min_listed_unit_price_okx, listed_supply, listed_supply_ratio, marketcap</p> |
-| order<mark style="color:red;">\*</mark>    | string | asc, desc                                                                                                                                                                                                                                                                                                   |
-| offset<mark style="color:red;">\*</mark>   | int    | 0 <= offset                                                                                                                                                                                                                                                                                                 |
-| count<mark style="color:red;">\*</mark>    | int    | 20 <= count <= 300                                                                                                                                                                                                                                                                                          |
-| minting\_status                            | string | <p>(optional)<br>set to "not_complete" for searching only the tickers with minting_progress&#x3C;100<br><br>set to "completed" for searching only the tickers with minting_progress=100<br><br>do not set to search within all tickers</p>                                                                  |
+| sort_by* | string | deploy_ts, max_supply, burned_supply, minted_supply, remaining_supply, holder_count, tx_count, mint_progress  PRO TIER: min_listed_unit_price, min_listed_unit_price_ordinalswallet, min_listed_unit_price_unisat, min_listed_unit_price_okx, listed_supply, listed_supply_ratio, marketcap |
+| order*    | string | asc, desc                                                                                                                                                                                                                                                                                                   |
+| offset*   | int    | 0 &lt;= offset                                                                                                                                                                                                                                                                                                 |
+| count*    | int    | 20 &lt;= count &lt;= 300                                                                                                                                                                                                                                                                                          |
+| minting_status                            | string | (optional) set to "not_complete" for searching only the tickers with minting_progress&lt;100  set to "completed" for searching only the tickers with minting_progress=100  do not set to search within all tickers                                                                  |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -139,27 +141,22 @@ Sample query: https://api.bestinslot.xyz/v3/brc20/tickers?sort\_by=remaining\_su
     "block_height": 795037
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get BRC-20 Minting Ticker Count
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/brc20/ticker_cnt`
+**`GET`** `https://api.bestinslot.xyz/v3/brc20/ticker_cnt`
 
 Returns the count of brc-20 tickers which haven't finished minting and total brc-20 ticker count.
 
-Sample query: https://api.bestinslot.xyz/v3/brc20/minting\_ticker\_cnt
+Sample query: https://api.bestinslot.xyz/v3/brc20/minting_ticker_cnt
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": {
@@ -169,33 +166,28 @@ Sample query: https://api.bestinslot.xyz/v3/brc20/minting\_ticker\_cnt
     "block_height": 798400
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get BRC-20 Ticker Information
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/brc20/ticker_info`
+**`GET`** `https://api.bestinslot.xyz/v3/brc20/ticker_info`
 
 Returns detailed information about a specific BRC-20 ticker.
 
-Sample query: https://api.bestinslot.xyz/v3/brc20/ticker\_info?ticker=ORDI
+Sample query: https://api.bestinslot.xyz/v3/brc20/ticker_info?ticker=ORDI
 
 #### Query Parameters
 
 | Name                                     | Type   | Description   |
 | ---------------------------------------- | ------ | ------------- |
-| ticker<mark style="color:red;">\*</mark> | string | BRC-20 ticker |
+| ticker* | string | BRC-20 ticker |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": {
@@ -217,37 +209,32 @@ Sample query: https://api.bestinslot.xyz/v3/brc20/ticker\_info?ticker=ORDI
     "block_height": 795038
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get BRC-20 Valid Transfer Notes
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/brc20/validtxnotes`
+**`GET`** `https://api.bestinslot.xyz/v3/brc20/validtxnotes`
 
 Returns ordered list of brc-20 valid transfer notes of a given ticker with detailed information about them.
 
-Sample query: https://api.bestinslot.xyz/v3/brc20/validtxnotes?ticker=ordi\&sort\_by=min\_unit\_price\&order=asc\&offset=0\&count=100
+Sample query: https://api.bestinslot.xyz/v3/brc20/validtxnotes?ticker=ordi&sort_by=min_unit_price&order=asc&offset=0&count=100
 
 #### Query Parameters
 
 | Name                                       | Type   | Description                                                |
 | ------------------------------------------ | ------ | ---------------------------------------------------------- |
-| sort\_by<mark style="color:red;">\*</mark> | string | inscr\_num, min\_price, min\_unit\_price, transfer\_amount |
-| order<mark style="color:red;">\*</mark>    | string | asc, desc                                                  |
-| offset<mark style="color:red;">\*</mark>   | int    | 0 <= offset                                                |
-| count<mark style="color:red;">\*</mark>    | int    | 20 <= count <= 2000                                        |
-| ticker<mark style="color:red;">\*</mark>   | string | BRC-20 ticker                                              |
+| sort_by* | string | inscr_num, min_price, min_unit_price, transfer_amount |
+| order*    | string | asc, desc                                                  |
+| offset*   | int    | 0 &lt;= offset                                                |
+| count*    | int    | 20 &lt;= count &lt;= 2000                                        |
+| ticker*   | string | BRC-20 ticker                                              |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -272,37 +259,32 @@ Sample query: https://api.bestinslot.xyz/v3/brc20/validtxnotes?ticker=ordi\&sort
     "block_height": 798387
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get BRC-20 Valid Transfer Notes of a Wallet
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/brc20/validtxnotes_wallet`
+**`GET`** `https://api.bestinslot.xyz/v3/brc20/validtxnotes_wallet`
 
 Returns ordered list of brc-20 valid transfer notes of a given BTC wallet with detailed information about them.
 
-Sample query: https://api.bestinslot.xyz/v3/brc20/validtxnotes\_wallet?address=bc1pgmtxez2cnp3wk5q52wjcakrkqqfxukgmannrtttm4kq64q53qw7qw44juz\&sort\_by=min\_unit\_price\&order=asc\&offset=0\&count=100
+Sample query: https://api.bestinslot.xyz/v3/brc20/validtxnotes_wallet?address=bc1pgmtxez2cnp3wk5q52wjcakrkqqfxukgmannrtttm4kq64q53qw7qw44juz&sort_by=min_unit_price&order=asc&offset=0&count=100
 
 #### Query Parameters
 
 | Name                                       | Type   | Description                                                |
 | ------------------------------------------ | ------ | ---------------------------------------------------------- |
-| sort\_by<mark style="color:red;">\*</mark> | string | inscr\_num, min\_price, min\_unit\_price, transfer\_amount |
-| order<mark style="color:red;">\*</mark>    | string | asc, desc                                                  |
-| offset<mark style="color:red;">\*</mark>   | int    | 0 <= offset                                                |
-| count<mark style="color:red;">\*</mark>    | int    | 20 <= count <= 2000                                        |
-| address<mark style="color:red;">\*</mark>  | string | bitcoin wallet address                                     |
+| sort_by* | string | inscr_num, min_price, min_unit_price, transfer_amount |
+| order*    | string | asc, desc                                                  |
+| offset*   | int    | 0 &lt;= offset                                                |
+| count*    | int    | 20 &lt;= count &lt;= 2000                                        |
+| address*  | string | bitcoin wallet address                                     |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -328,33 +310,28 @@ Sample query: https://api.bestinslot.xyz/v3/brc20/validtxnotes\_wallet?address=b
     "block_height": 798387
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## BRC-20 Validity Check
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/brc20/single_info`
+**`GET`** `https://api.bestinslot.xyz/v3/brc20/single_info`
 
 Returns validity details about a specific inscription.
 
-Sample query: https://api.bestinslot.xyz/v3/brc20/single\_info?inscription\_id=859905a264deaab7ce88832ad73684ddc45cf9e0022e2700b8ac549f14199279i0
+Sample query: https://api.bestinslot.xyz/v3/brc20/single_info?inscription_id=859905a264deaab7ce88832ad73684ddc45cf9e0022e2700b8ac549f14199279i0
 
 #### Query Parameters
 
 | Name                                              | Type   | Description    |
 | ------------------------------------------------- | ------ | -------------- |
-| inscription\_id<mark style="color:red;">\*</mark> | string | inscription id |
+| inscription_id* | string | inscription id |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": {
@@ -386,20 +363,15 @@ Sample query: https://api.bestinslot.xyz/v3/brc20/single\_info?inscription\_id=8
     "block_height": 795034
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## BRC-20 Batch Validity Check
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:green;">`POST`</mark> `https://api.bestinslot.xyz/v3/brc20/batch_info`
+**`POST`** `https://api.bestinslot.xyz/v3/brc20/batch_info`
 
 Returns validity details about a specific inscription.
 
@@ -408,19 +380,19 @@ url: \
 `https://api.bestinslot.xyz/v3/brc20/batch_info`
 
 data: \
-`{ "queries": [ "859905a264deaab7ce88832ad73684ddc45cf9e0022e2700b8ac549f14199279i0", "62a2e184ae03ef3ca20a92b628b45b644147fad3e0b1de096f511d41bfcb32bai0", "b61b0172d95e266c18aea0c624db987e971a5d6d4ebc2aaed85da4642d635735i0" ] }`
+`&#123; "queries": [ "859905a264deaab7ce88832ad73684ddc45cf9e0022e2700b8ac549f14199279i0", "62a2e184ae03ef3ca20a92b628b45b644147fad3e0b1de096f511d41bfcb32bai0", "b61b0172d95e266c18aea0c624db987e971a5d6d4ebc2aaed85da4642d635735i0" ] &#125;`
 
 headers: \
-`{ "Content-Type":"application/json", "x-api-key":"...." }`
+`&#123; "Content-Type":"application/json", "x-api-key":"...." &#125;`
 
 #### Request Body
 
 | Name                                      | Type  | Description                                               |
 | ----------------------------------------- | ----- | --------------------------------------------------------- |
-| queries<mark style="color:red;">\*</mark> | Array | <p>Array of inscription id strings<br>Max length: 100</p> |
+| queries* | Array | Array of inscription id strings Max length: 100 |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -509,37 +481,32 @@ headers: \
     "block_height": 821920
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get BRC-20 Ticker Holders
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/brc20/holders`
+**`GET`** `https://api.bestinslot.xyz/v3/brc20/holders`
 
 Returns ordered list of brc-20 holders and their balances.
 
-Sample query: https://api.bestinslot.xyz/v3/brc20/holders?ticker=ordi\&sort\_by=balance\&order=desc\&offset=10000\&count=500
+Sample query: https://api.bestinslot.xyz/v3/brc20/holders?ticker=ordi&sort_by=balance&order=desc&offset=10000&count=500
 
 #### Query Parameters
 
 | Name                                       | Type   | Description        |
 | ------------------------------------------ | ------ | ------------------ |
-| sort\_by<mark style="color:red;">\*</mark> | string | balance            |
-| order<mark style="color:red;">\*</mark>    | string | asc, desc          |
-| offset<mark style="color:red;">\*</mark>   | int    | 0 <= offset        |
-| count<mark style="color:red;">\*</mark>    | int    | 20 <= count <= 500 |
-| ticker<mark style="color:red;">\*</mark>   | string | BRC-20 ticker      |
+| sort_by* | string | balance            |
+| order*    | string | asc, desc          |
+| offset*   | int    | 0 &lt;= offset        |
+| count*    | int    | 20 &lt;= count &lt;= 500 |
+| ticker*   | string | BRC-20 ticker      |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -553,35 +520,32 @@ Sample query: https://api.bestinslot.xyz/v3/brc20/holders?ticker=ordi\&sort\_by=
     "block_height": 795034
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get BRC-20 Event from TxId
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/brc20/event_from_txid`
+**`GET`** `https://api.bestinslot.xyz/v3/brc20/event_from_txid`
 
 Returns BRC-20 events in a given bitcoin txid.
 
-Sample query: https://api.bestinslot.xyz/v3/brc20/event\_from\_txid?txid=21b7b3bf48b04af8102a560acdbf3993411a96caa9327b6c07423096ec2e17da
+Sample query: https://api.bestinslot.xyz/v3/brc20/event_from_txid?txid=21b7b3bf48b04af8102a560acdbf3993411a96caa9327b6c07423096ec2e17da
 
-<mark style="color:orange;">NOTE: price and marketplace\_type information is only available in PRO Tier.</mark>
+<Note>
+price and marketplace_type information is only available in PRO Tier.
+</Note>
 
 #### Query Parameters
 
 | Name                                   | Type   | Description  |
 | -------------------------------------- | ------ | ------------ |
-| txid<mark style="color:red;">\*</mark> | string | Bitcoin txid |
+| txid* | string | Bitcoin txid |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -604,38 +568,29 @@ Sample query: https://api.bestinslot.xyz/v3/brc20/event\_from\_txid?txid=21b7b3b
     "block_height": 824865
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get BRC-20 Sales Information
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/brc20/sales_info`
+**`GET`** `https://api.bestinslot.xyz/v3/brc20/sales_info`
 
 Returns sales and volume information about a specific brc-20 ticker.
 
-Sample query: https://api.bestinslot.xyz/v3/brc20/sales\_info?ticker=ordi\&marketplace\_type=magiceden
+Sample query: https://api.bestinslot.xyz/v3/brc20/sales_info?ticker=ordi&marketplace_type=magiceden
 
 #### Query Parameters
 
 | Name                                     | Type   | Description                                                                                                 |
 | ---------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------- |
-| ticker<mark style="color:red;">\*</mark> | string | BRC-20 ticker                                                                                               |
-| marketplace\_type                        | string | Optional parameter to filter only by a given marketplace. You can find the allowed types on Constants Page. |
+| ticker* | string | BRC-20 ticker                                                                                               |
+| marketplace_type                        | string | Optional parameter to filter only by a given marketplace. You can find the allowed types on Constants Page. |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": {
@@ -655,37 +610,28 @@ Sample query: https://api.bestinslot.xyz/v3/brc20/sales\_info?ticker=ordi\&marke
     "block_height": 805713
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get BRC-20 Market Information
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/brc20/market_info`
+**`GET`** `https://api.bestinslot.xyz/v3/brc20/market_info`
 
 Returns market information like marketcap, listed count, floor price about a specific BRC-20 ticker.
 
-Sample query: https://api.bestinslot.xyz/v3/brc20/market\_info?ticker=ordi
+Sample query: https://api.bestinslot.xyz/v3/brc20/market_info?ticker=ordi
 
 #### Query Parameters
 
 | Name                                     | Type   | Description   |
 | ---------------------------------------- | ------ | ------------- |
-| ticker<mark style="color:red;">\*</mark> | string | BRC-20 ticker |
+| ticker* | string | BRC-20 ticker |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": {
@@ -700,41 +646,32 @@ Sample query: https://api.bestinslot.xyz/v3/brc20/market\_info?ticker=ordi
     "block_height": 849817
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get BRC-20 Listings
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/brc20/listings`
+**`GET`** `https://api.bestinslot.xyz/v3/brc20/listings`
 
 Returns ordered list of listings of a specific BRC-20 ticker.
 
-Sample query: https://api.bestinslot.xyz/v3/brc20/listings?ticker=ordi\&sort\_by=min\_unit\_price\&order=desc\&offset=0\&count=100
+Sample query: https://api.bestinslot.xyz/v3/brc20/listings?ticker=ordi&sort_by=min_unit_price&order=desc&offset=0&count=100
 
 #### Query Parameters
 
 | Name                                       | Type   | Description                                                                                                                                         |
 | ------------------------------------------ | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| sort\_by<mark style="color:red;">\*</mark> | string | <p>min_price, min_unit_price, ordinalswallet_price, ordinalswallet_unit_price, unisat_price, unisat_unit_price,<br>okx_price,<br>okx_unit_price</p> |
-| order<mark style="color:red;">\*</mark>    | string | asc, desc                                                                                                                                           |
-| offset<mark style="color:red;">\*</mark>   | int    | 0 <= offset <= 5k                                                                                                                                   |
-| count<mark style="color:red;">\*</mark>    | int    | 20 <= count <= 100                                                                                                                                  |
-| ticker<mark style="color:red;">\*</mark>   | string | BRC-20 ticker                                                                                                                                       |
+| sort_by* | string | min_price, min_unit_price, ordinalswallet_price, ordinalswallet_unit_price, unisat_price, unisat_unit_price, okx_price, okx_unit_price |
+| order*    | string | asc, desc                                                                                                                                           |
+| offset*   | int    | 0 &lt;= offset &lt;= 5k                                                                                                                                   |
+| count*    | int    | 20 &lt;= count &lt;= 100                                                                                                                                  |
+| ticker*   | string | BRC-20 ticker                                                                                                                                       |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -756,46 +693,39 @@ Sample query: https://api.bestinslot.xyz/v3/brc20/listings?ticker=ordi\&sort\_by
     "block_height": 795034
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get BRC-20 Activity
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/brc20/activity`
+**`GET`** `https://api.bestinslot.xyz/v3/brc20/activity`
 
 Returns ordered list of inscribes, sales and transfers of a specific BRC-20 ticker.
 
-<mark style="color:orange;">NOTE: Use last\_new\_satpoint to continue fetching the activity from where you've left off. new\_satpoint uniquely addresses a single inscription transfer, so by setting order to asc, and last\_new\_satpoint to the latest new\_satpoint value that you've received, you can retrieve the new activities.</mark>
+<Note>
+Use last_new_satpoint to continue fetching the activity from where you've left off. new_satpoint uniquely addresses a single inscription transfer, so by setting order to asc, and last_new_satpoint to the latest new_satpoint value that you've received, you can retrieve the new activities.
+</Note>
 
-Sample query: https://api.bestinslot.xyz/v3/brc20/activity?ticker=ordi\&activity\_filter=7\&sort\_by=ts\&order=desc\&offset=1000\&count=100\&last\_new\_satpoint=a47f806f7fa622a44bc77bc886c8e0646cc61878d412285aa4a297cf2a5ce296:0:0
+Sample query: https://api.bestinslot.xyz/v3/brc20/activity?ticker=ordi&activity_filter=7&sort_by=ts&order=desc&offset=1000&count=100&last_new_satpoint=a47f806f7fa622a44bc77bc886c8e0646cc61878d412285aa4a297cf2a5ce296:0:0
 
 #### Query Parameters
 
 | Name                                               | Type   | Description                                                                                                             |
 | -------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------- |
-| sort\_by<mark style="color:red;">\*</mark>         | string | ts, unit\_price, amount, sale\_price                                                                                    |
-| order<mark style="color:red;">\*</mark>            | string | asc, desc                                                                                                               |
-| offset<mark style="color:red;">\*</mark>           | int    | 0 <= offset <= 5k                                                                                                       |
-| count<mark style="color:red;">\*</mark>            | int    | 20 <= count <= 100                                                                                                      |
-| ticker<mark style="color:red;">\*</mark>           | string | BRC-20 ticker                                                                                                           |
-| activity\_filter<mark style="color:red;">\*</mark> | int    | <p>1 -> mints<br>2 -> transfers<br>4 -> sales<br>combine with or operator (e.g. sold &#x26; transferred: 2 | 4 = 6)</p> |
-| last\_new\_satpoint                                | string | (optional) use this with offset 0 to continue from a known transfer                                                     |
+| sort_by*         | string | ts, unit_price, amount, sale_price                                                                                    |
+| order*            | string | asc, desc                                                                                                               |
+| offset*           | int    | 0 &lt;= offset &lt;= 5k                                                                                                       |
+| count*            | int    | 20 &lt;= count &lt;= 100                                                                                                      |
+| ticker*           | string | BRC-20 ticker                                                                                                           |
+| activity_filter* | int    | 1 -&gt; mints 2 -&gt; transfers 4 -&gt; sales combine with or operator (e.g. sold & transferred: 2 | 4 = 6) |
+| last_new_satpoint                                | string | (optional) use this with offset 0 to continue from a known transfer                                                     |
 | wallet                                             | string | (optional) bitcoin wallet filter                                                                                        |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -818,40 +748,31 @@ Sample query: https://api.bestinslot.xyz/v3/brc20/activity?ticker=ordi\&activity
     "block_height": 795035
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get BRC-20 Wallet Activity
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/brc20/wallet_activity`
+**`GET`** `https://api.bestinslot.xyz/v3/brc20/wallet_activity`
 
 Returns ordered list of deploy-inscribe, mint-inscribe, transfer-inscribe and transfer-transfer of a given bitcoin wallet.
 
-Sample query: https://api.bestinslot.xyz/v3/brc20/wallet\_activity?order=asc\&offset=0\&count=2000\&wallet\_addr=bc1pxaneaf3w4d27hl2y93fuft2xk6m4u3wc4rafevc6slgd7f5tq2dqyfgy06
+Sample query: https://api.bestinslot.xyz/v3/brc20/wallet_activity?order=asc&offset=0&count=2000&wallet_addr=bc1pxaneaf3w4d27hl2y93fuft2xk6m4u3wc4rafevc6slgd7f5tq2dqyfgy06
 
 #### Query Parameters
 
 | Name                                           | Type   | Description                      |
 | ---------------------------------------------- | ------ | -------------------------------- |
-| order<mark style="color:red;">\*</mark>        | string | asc, desc (ordered by timestamp) |
-| offset<mark style="color:red;">\*</mark>       | int    | 0 <= offset <= 5k                |
-| count<mark style="color:red;">\*</mark>        | int    | 20 <= count <= 2000              |
-| wallet\_addr<mark style="color:red;">\*</mark> | string | bitcoin wallet address           |
+| order*        | string | asc, desc (ordered by timestamp) |
+| offset*       | int    | 0 &lt;= offset &lt;= 5k                |
+| count*        | int    | 20 &lt;= count &lt;= 2000              |
+| wallet_addr* | string | bitcoin wallet address           |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -871,31 +792,31 @@ Sample query: https://api.bestinslot.xyz/v3/brc20/wallet\_activity?order=asc\&of
     "block_height": 844736
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Get BRC-20 Activity on Block
 
-_<mark style="color:blue;">Included in: Enterprise, Dedicated with Enterprise Endpoints</mark>_
+_Included in: Enterprise, Dedicated with Enterprise Endpoints_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/brc20/activity_on_block`
+**`GET`** `https://api.bestinslot.xyz/v3/brc20/activity_on_block`
 
 Returns ordered list of mint note and transfer note inscribes, and transfer note transfers in a given block height.
 
-<mark style="color:orange;">NOTE: block\_height at the response is not the queried block height. It is the final indexed block height of our indexer.</mark>
+<Note>
+block_height at the response is not the queried block height. It is the final indexed block height of our indexer.
+</Note>
 
-Sample query: https://api.bestinslot.xyz/v3/brc20/activity\_on\_block?block\_height=802396
+Sample query: https://api.bestinslot.xyz/v3/brc20/activity_on_block?block_height=802396
 
 #### Query Parameters
 
 | Name                                            | Type | Description                                                                 |
 | ----------------------------------------------- | ---- | --------------------------------------------------------------------------- |
-| block\_height<mark style="color:red;">\*</mark> | int  | block height, must be smaller than or equal to current bitcoin block height |
+| block_height* | int  | block height, must be smaller than or equal to current bitcoin block height |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -932,41 +853,34 @@ Sample query: https://api.bestinslot.xyz/v3/brc20/activity\_on\_block?block\_hei
     "block_height": 804496
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get BRC-20 Balance on Block
 
-_<mark style="color:blue;">Included in: Enterprise, Dedicated with Enterprise Endpoints</mark>_
+_Included in: Enterprise, Dedicated with Enterprise Endpoints_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/brc20/balance_on_block`
+**`GET`** `https://api.bestinslot.xyz/v3/brc20/balance_on_block`
 
 Returns BRC-20 balances of a given wallet (address or pkscript(scriptPubKey)) at the **beginning of** the given block height.
 
-<mark style="color:orange;">NOTE: block\_height at the response is not the queried block height. It is the final indexed block height of our indexer.</mark>
+<Note>
+block_height at the response is not the queried block height. It is the final indexed block height of our indexer.
+</Note>
 
-Sample query: https://api.bestinslot.xyz/v3/brc20/balance\_on\_block?block\_height=802397\&pkscript=0014cd6cccc69331a96ea0fe0fa5d1d184a811979a8b
+Sample query: https://api.bestinslot.xyz/v3/brc20/balance_on_block?block_height=802397&pkscript=0014cd6cccc69331a96ea0fe0fa5d1d184a811979a8b
 
 #### Query Parameters
 
 | Name                                            | Type   | Description                                                                          |
 | ----------------------------------------------- | ------ | ------------------------------------------------------------------------------------ |
-| block\_height<mark style="color:red;">\*</mark> | int    | block height, must not be bigger than (current bitcoin block height + 1)             |
+| block_height* | int    | block height, must not be bigger than (current bitcoin block height + 1)             |
 | pkscript                                        | string | scriptPubKey of the wallet. Only one of the wallet/pkscipt parameters should be set! |
 | wallet                                          | string | address of the wallet. Only one of the wallet/pkscipt parameters should be set!      |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -1015,51 +929,46 @@ Sample query: https://api.bestinslot.xyz/v3/brc20/balance\_on\_block?block\_heig
     "block_height": 804496
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get BRC-20 Balance on Block Batch
 
-_<mark style="color:blue;">Included in: Enterprise, Dedicated with Enterprise Endpoints</mark>_
+_Included in: Enterprise, Dedicated with Enterprise Endpoints_
 
-<mark style="color:green;">`POST`</mark> `https://api.bestinslot.xyz/v3/brc20/batch_balance_on_block`
+**`POST`** `https://api.bestinslot.xyz/v3/brc20/batch_balance_on_block`
 
 Returns BRC-20 ticker balance of several given wallet (address or pkscript(scriptPubKey)) at the **beginning of** the given block height.
 
 Query limit is **100** per request.
 
-<mark style="color:orange;">NOTE: block\_height at the response is not the queried block height. It is the final indexed block height of our indexer.</mark>
+<Note>
+block_height at the response is not the queried block height. It is the final indexed block height of our indexer.
+</Note>
 
-<mark style="color:orange;">NOTE: if the queried block hasn't been indexed yet, it'll return</mark> <mark style="color:orange;"></mark><mark style="color:orange;">`{error: "block not indexed yet"}`</mark> <mark style="color:orange;"></mark><mark style="color:orange;">in response.</mark>
+<Note>
+if the queried block hasn't been indexed yet, it'll return `&#123;error: "block not indexed yet"&#125;` in response.
+</Note>
 
 Sample query: \
 url: \
 `https://api.bestinslot.xyz/v3/brc20/batch_balance_on_block`
 
 data: \
-`{"queries":[{"pkscript":"0014cd6cccc69331a96ea0fe0fa5d1d184a811979a8b","block_height":802397,"ticker":"pepe"},{"pkscript":"512037679ea62eab55ebfd442c53c4ad46b6b75e45d8a8fa9cb31a87d0df268b029a","block_height":802397,"ticker":"meme"}]}`
+`&#123;"queries":[&#123;"pkscript":"0014cd6cccc69331a96ea0fe0fa5d1d184a811979a8b","block_height":802397,"ticker":"pepe"&#125;,&#123;"pkscript":"512037679ea62eab55ebfd442c53c4ad46b6b75e45d8a8fa9cb31a87d0df268b029a","block_height":802397,"ticker":"meme"&#125;]&#125;`
 
 headers: \
-`{ "Content-Type":"application/json", "x-api-key":"...." }`
+`&#123; "Content-Type":"application/json", "x-api-key":"...." &#125;`
 
 #### Request Body
 
 | Name                                      | Type       | Description                                                                                                             |
 | ----------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------- |
-| queries<mark style="color:red;">\*</mark> | JSON Array | List of (block\_height, ticker, (wallet\|pkscript)) objects. (only one of wallet / pkscript is required for each query) |
+| queries* | JSON Array | List of (block_height, ticker, (wallet\|pkscript)) objects. (only one of wallet / pkscript is required for each query) |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -1079,31 +988,22 @@ headers: \
     "block_height": 814812
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get BRC-20 All Valid Tx Notes
 
-_<mark style="color:blue;">Included in: Enterprise, Dedicated with Enterprise Endpoints</mark>_
+_Included in: Enterprise, Dedicated with Enterprise Endpoints_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/brc20/all_validtxnotes`
+**`GET`** `https://api.bestinslot.xyz/v3/brc20/all_validtxnotes`
 
 Returns **All** valid BRC-20 tx notes.
 
-Sample query: https://api.bestinslot.xyz/v3/brc20/all\_validtxnotes
+Sample query: https://api.bestinslot.xyz/v3/brc20/all_validtxnotes
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -1118,31 +1018,22 @@ Sample query: https://api.bestinslot.xyz/v3/brc20/all\_validtxnotes
     "block_height": 814029
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get BRC-20 All Balances
 
-_<mark style="color:blue;">Included in: Enterprise, Dedicated with Enterprise Endpoints</mark>_
+_Included in: Enterprise, Dedicated with Enterprise Endpoints_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/brc20/all_balances`
+**`GET`** `https://api.bestinslot.xyz/v3/brc20/all_balances`
 
 Returns **All** BRC-20 balances of all wallets.
 
-Sample query: https://api.bestinslot.xyz/v3/brc20/all\_balances
+Sample query: https://api.bestinslot.xyz/v3/brc20/all_balances
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -1158,13 +1049,6 @@ Sample query: https://api.bestinslot.xyz/v3/brc20/all\_balances
     "block_height": 814029
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
+</Tabs>

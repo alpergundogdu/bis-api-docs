@@ -1,8 +1,11 @@
 ---
+title: "Collections"
 description: Endpoints related to Ordinals Collections.
 ---
 
-# Collections
+<Warning>
+  **Retired.** These endpoints are no longer served. Run [OPI](https://github.com/bestinslot-xyz/OPI) instead — see the [introduction](/docs/introduction). Kept for historical reference.
+</Warning>
 
 Endpoints' API-Key-Tier availabilities are written for each endpoint.
 
@@ -12,29 +15,33 @@ Endpoints' API-Key-Tier availabilities are written for each endpoint.
 
 ## Get collections
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/collection/collections`
+**`GET`** `https://api.bestinslot.xyz/v3/collection/collections`
 
 Returns ordered list of collections with detailed information about them.
 
-Sample query: https://api.bestinslot.xyz/v3/collection/collections?sort\_by=median\_number\&order=asc\&offset=100\&count=100
+Sample query: https://api.bestinslot.xyz/v3/collection/collections?sort_by=median_number&order=asc&offset=100&count=100
 
-<mark style="color:orange;">**NOTE:**</mark> <mark style="color:orange;"></mark><mark style="color:orange;">inscription\_icon\_id may be a URL for some collections</mark>
+<Note>
+inscription_icon_id may be a URL for some collections
+</Note>
 
-<mark style="color:orange;">**NOTE:**</mark> <mark style="color:orange;"></mark><mark style="color:orange;">listed\_count, floor\_price, floor\_price\_ordswap, floor\_price\_magiceden, floor\_price\_ordinalswallet, floor\_price\_gammaio, floor\_price\_ordynals, floor\_price\_ordinalsmarket, floor\_price\_okx, vol\_24h\_in\_btc, vol\_7d\_in\_btc, sale\_cnt\_7d, vol\_total\_in\_btc, sale\_cnt\_total, marketcap is only available on Pro Tier.</mark>
+<Note>
+listed_count, floor_price, floor_price_ordswap, floor_price_magiceden, floor_price_ordinalswallet, floor_price_gammaio, floor_price_ordynals, floor_price_ordinalsmarket, floor_price_okx, vol_24h_in_btc, vol_7d_in_btc, sale_cnt_7d, vol_total_in_btc, sale_cnt_total, marketcap is only available on Pro Tier.
+</Note>
 
 #### Query Parameters
 
 | Name                                       | Type   | Description                                                                                                                                                                                                                                                                                                                                                                        |
 | ------------------------------------------ | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| sort\_by<mark style="color:red;">\*</mark> | string | <p>supply, min_number, median_number, max_number</p><p><br>PRO TIER:<br>listed_count, floor_price, floor_price_ordswap, floor_price_magiceden, floor_price_ordinalswallet, floor_price_gammaio, floor_price_ordynals, floor_price_ordinalsmarket, floor_price_unisat, floor_price_okx, vol_24h_in_btc, vol_7d_in_btc, sale_cnt_7d, vol_total_in_btc, sale_cnt_total, marketcap</p> |
-| order<mark style="color:red;">\*</mark>    | string | asc, desc                                                                                                                                                                                                                                                                                                                                                                          |
-| offset<mark style="color:red;">\*</mark>   | int    | 0 <= offset                                                                                                                                                                                                                                                                                                                                                                        |
-| count<mark style="color:red;">\*</mark>    | int    | 20 <= count <= 100                                                                                                                                                                                                                                                                                                                                                                 |
+| sort_by* | string | supply, min_number, median_number, max_number PRO TIER: listed_count, floor_price, floor_price_ordswap, floor_price_magiceden, floor_price_ordinalswallet, floor_price_gammaio, floor_price_ordynals, floor_price_ordinalsmarket, floor_price_unisat, floor_price_okx, vol_24h_in_btc, vol_7d_in_btc, sale_cnt_7d, vol_total_in_btc, sale_cnt_total, marketcap |
+| order*    | string | asc, desc                                                                                                                                                                                                                                                                                                                                                                          |
+| offset*   | int    | 0 &lt;= offset                                                                                                                                                                                                                                                                                                                                                                        |
+| count*    | int    | 20 &lt;= count &lt;= 100                                                                                                                                                                                                                                                                                                                                                                 |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -73,35 +80,32 @@ Sample query: https://api.bestinslot.xyz/v3/collection/collections?sort\_by=medi
     "block_height": 889392
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get Collection Information
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/collection/info`
+**`GET`** `https://api.bestinslot.xyz/v3/collection/info`
 
 Returns detailed information about a specific collection.
 
 Sample query: https://api.bestinslot.xyz/v3/collection/info?slug=degods
 
-<mark style="color:orange;">**NOTE:**</mark> <mark style="color:orange;"></mark><mark style="color:orange;">inscription\_icon\_id may be a link for some collections</mark>
+<Note>
+inscription_icon_id may be a link for some collections
+</Note>
 
 #### Query Parameters
 
 | Name                                   | Type   | Description     |
 | -------------------------------------- | ------ | --------------- |
-| slug<mark style="color:red;">\*</mark> | string | Collection slug |
+| slug* | string | Collection slug |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": {
@@ -122,38 +126,33 @@ Sample query: https://api.bestinslot.xyz/v3/collection/info?slug=degods
     "block_height": 836797
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get Collection Holders
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/collection/holders`
+**`GET`** `https://api.bestinslot.xyz/v3/collection/holders`
 
 Returns an array with holder information. Each entry has a wallet address and collected inscription ids.
 
 Sample query: https://api.bestinslot.xyz/v3/collection/holders?slug=degods\
-https://api.bestinslot.xyz/v3/collection/holders?slug=degods\&sort\_by=wallet\_addr\&order=asc\&offset=0\&count=100
+https://api.bestinslot.xyz/v3/collection/holders?slug=degods&sort_by=wallet_addr&order=asc&offset=0&count=100
 
 #### Query Parameters
 
 | Name                                   | Type   | Description                   |
 | -------------------------------------- | ------ | ----------------------------- |
-| slug<mark style="color:red;">\*</mark> | string | Collection slug               |
-| sort\_by                               | string | (optional) "wallet\_addr"     |
+| slug* | string | Collection slug               |
+| sort_by                               | string | (optional) "wallet_addr"     |
 | order                                  | string | (optional) "asc", "desc"      |
-| offset                                 | int    | (optional) 0 <= offset        |
-| count                                  | int    | (optional) 20 <= count <= 100 |
+| offset                                 | int    | (optional) 0 &lt;= offset        |
+| count                                  | int    | (optional) 20 &lt;= count &lt;= 100 |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -173,39 +172,36 @@ https://api.bestinslot.xyz/v3/collection/holders?slug=degods\&sort\_by=wallet\_a
     "block_height": 795035
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get Collection Inscriptions
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/collection/inscriptions`
+**`GET`** `https://api.bestinslot.xyz/v3/collection/inscriptions`
 
 Returns ordered list of inscriptions of a specific collection.
 
-Sample query: https://api.bestinslot.xyz/v3/collection/inscriptions?slug=bitcoin-frogs\&sort\_by=inscr\_num\&order=asc\&offset=100\&count=100
+Sample query: https://api.bestinslot.xyz/v3/collection/inscriptions?slug=bitcoin-frogs&sort_by=inscr_num&order=asc&offset=100&count=100
 
-<mark style="color:orange;">**NOTE:**</mark> <mark style="color:orange;"></mark><mark style="color:orange;">last\_sale\_price is only available on Pro Tier.</mark>
+<Note>
+last_sale_price is only available on Pro Tier.
+</Note>
 
 #### Query Parameters
 
 | Name                                       | Type   | Description        |
 | ------------------------------------------ | ------ | ------------------ |
-| sort\_by<mark style="color:red;">\*</mark> | string | inscr\_num         |
-| order<mark style="color:red;">\*</mark>    | string | asc, desc          |
-| offset<mark style="color:red;">\*</mark>   | int    | 0 <= offset        |
-| count<mark style="color:red;">\*</mark>    | int    | 20 <= count <= 100 |
-| slug<mark style="color:red;">\*</mark>     | string | collection slug    |
+| sort_by* | string | inscr_num         |
+| order*    | string | asc, desc          |
+| offset*   | int    | 0 &lt;= offset        |
+| count*    | int    | 20 &lt;= count &lt;= 100 |
+| slug*     | string | collection slug    |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -240,34 +236,29 @@ Sample query: https://api.bestinslot.xyz/v3/collection/inscriptions?slug=bitcoin
     "block_height": 799055
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get Collection Sales Information
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/collection/sales_info`
+**`GET`** `https://api.bestinslot.xyz/v3/collection/sales_info`
 
 Returns sales and volume information about a specific collection.
 
-Sample query: https://api.bestinslot.xyz/v3/collection/sales\_info?slug=bitcoin-frogs\&marketplace\_type=magiceden
+Sample query: https://api.bestinslot.xyz/v3/collection/sales_info?slug=bitcoin-frogs&marketplace_type=magiceden
 
 #### Query Parameters
 
 | Name                                   | Type   | Description                                                                                                 |
 | -------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------- |
-| slug<mark style="color:red;">\*</mark> | string | Collection slug                                                                                             |
-| marketplace\_type                      | string | Optional parameter to filter only by a given marketplace. You can find the allowed types on Constants Page. |
+| slug* | string | Collection slug                                                                                             |
+| marketplace_type                      | string | Optional parameter to filter only by a given marketplace. You can find the allowed types on Constants Page. |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": {
@@ -286,37 +277,28 @@ Sample query: https://api.bestinslot.xyz/v3/collection/sales\_info?slug=bitcoin-
     "block_height": 795035
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get Collection Market Information
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/collection/market_info`
+**`GET`** `https://api.bestinslot.xyz/v3/collection/market_info`
 
 Returns market information like marketcap, listed count, floor price about a specific collection.
 
-Sample query: https://api.bestinslot.xyz/v3/collection/market\_info?slug=omb
+Sample query: https://api.bestinslot.xyz/v3/collection/market_info?slug=omb
 
 #### Query Parameters
 
 | Name                                   | Type   | Description     |
 | -------------------------------------- | ------ | --------------- |
-| slug<mark style="color:red;">\*</mark> | string | Collection slug |
+| slug* | string | Collection slug |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": {
@@ -336,41 +318,32 @@ Sample query: https://api.bestinslot.xyz/v3/collection/market\_info?slug=omb
     "block_height": 849817
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get Collection Listings
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/collection/listings`
+**`GET`** `https://api.bestinslot.xyz/v3/collection/listings`
 
 Returns ordered list of listings of a specific collection.
 
-Sample query: https://api.bestinslot.xyz/v3/collection/listings?slug=bitcoin-frogs\&sort\_by=min\_price\&order=asc\&offset=0\&count=100
+Sample query: https://api.bestinslot.xyz/v3/collection/listings?slug=bitcoin-frogs&sort_by=min_price&order=asc&offset=0&count=100
 
 #### Query Parameters
 
 | Name                                       | Type   | Description                                                                                                                                           |
 | ------------------------------------------ | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| sort\_by<mark style="color:red;">\*</mark> | string | min\_price, ordswap\_price, magiceden\_price, ordinalswallet\_price, gammaio\_price, odynals\_price, unisat\_price, ordinalsmarket\_price, okx\_price |
-| order<mark style="color:red;">\*</mark>    | string | asc, desc                                                                                                                                             |
-| offset<mark style="color:red;">\*</mark>   | int    | 0 <= offset <= 5k                                                                                                                                     |
-| count<mark style="color:red;">\*</mark>    | int    | 20 <= count <= 100                                                                                                                                    |
-| slug<mark style="color:red;">\*</mark>     | string | collection slug                                                                                                                                       |
+| sort_by* | string | min_price, ordswap_price, magiceden_price, ordinalswallet_price, gammaio_price, odynals_price, unisat_price, ordinalsmarket_price, okx_price |
+| order*    | string | asc, desc                                                                                                                                             |
+| offset*   | int    | 0 &lt;= offset &lt;= 5k                                                                                                                                     |
+| count*    | int    | 20 &lt;= count &lt;= 100                                                                                                                                    |
+| slug*     | string | collection slug                                                                                                                                       |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -393,45 +366,38 @@ Sample query: https://api.bestinslot.xyz/v3/collection/listings?slug=bitcoin-fro
     "block_height": 803265
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Get Collection Activity
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/collection/activity`
+**`GET`** `https://api.bestinslot.xyz/v3/collection/activity`
 
 Returns ordered list of inscribes, sales and transfers of a specific collection.
 
-<mark style="color:orange;">NOTE: Use last\_new\_satpoint to continue fetching the activity from where you've left off. new\_satpoint uniquely addresses a single inscription transfer, so by setting order to asc, and last\_new\_satpoint to the latest new\_satpoint value that you've received, you can retrieve the new activities.</mark>
+<Note>
+Use last_new_satpoint to continue fetching the activity from where you've left off. new_satpoint uniquely addresses a single inscription transfer, so by setting order to asc, and last_new_satpoint to the latest new_satpoint value that you've received, you can retrieve the new activities.
+</Note>
 
-Sample query: https://api.bestinslot.xyz/v3/collection/activity?slug=degods\&activity\_filter=7\&sort\_by=ts\&order=asc\&offset=0\&count=100\&last\_new\_satpoint=32b63c4844db4f704a8df0cf27fcf6ee966a716ea5410e598fe40734b1a7027f:1:0
+Sample query: https://api.bestinslot.xyz/v3/collection/activity?slug=degods&activity_filter=7&sort_by=ts&order=asc&offset=0&count=100&last_new_satpoint=32b63c4844db4f704a8df0cf27fcf6ee966a716ea5410e598fe40734b1a7027f:1:0
 
 #### Query Parameters
 
 | Name                                               | Type   | Description                                                                                                                  |
 | -------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| sort\_by<mark style="color:red;">\*</mark>         | string | ts                                                                                                                           |
-| order<mark style="color:red;">\*</mark>            | string | asc, desc                                                                                                                    |
-| offset<mark style="color:red;">\*</mark>           | int    | 0 <= offset <= 5k                                                                                                            |
-| count<mark style="color:red;">\*</mark>            | int    | 20 <= count <= 100                                                                                                           |
-| slug<mark style="color:red;">\*</mark>             | string | collection slug                                                                                                              |
-| activity\_filter<mark style="color:red;">\*</mark> | int    | <p>1 -> inscribed<br>2 -> transferred<br>4 -> sold<br>combine with or operator (e.g. sold &#x26; transferred: 2 | 4 = 6)</p> |
-| last\_new\_satpoint                                | string | (optional) use this with offset 0 to continue from a known transfer                                                          |
+| sort_by*         | string | ts                                                                                                                           |
+| order*            | string | asc, desc                                                                                                                    |
+| offset*           | int    | 0 &lt;= offset &lt;= 5k                                                                                                            |
+| count*            | int    | 20 &lt;= count &lt;= 100                                                                                                           |
+| slug*             | string | collection slug                                                                                                              |
+| activity_filter* | int    | 1 -&gt; inscribed 2 -&gt; transferred 4 -&gt; sold combine with or operator (e.g. sold & transferred: 2 | 4 = 6) |
+| last_new_satpoint                                | string | (optional) use this with offset 0 to continue from a known transfer                                                          |
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -451,14 +417,7 @@ Sample query: https://api.bestinslot.xyz/v3/collection/activity?slug=degods\&act
     "block_height": 795035
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-
-{% tab title="403: Forbidden Invalid API-Key" %}
-
-{% endtab %}
-{% endtabs %}
+</Tabs>
 

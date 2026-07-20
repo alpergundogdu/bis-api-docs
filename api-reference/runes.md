@@ -1,8 +1,11 @@
 ---
+title: "Runes"
 description: Endpoints related to Runes Protocol.
 ---
 
-# Runes
+<Warning>
+  **Retired.** These endpoints are no longer served. Run [OPI](https://github.com/bestinslot-xyz/OPI) instead — see the [introduction](/docs/introduction). Kept for historical reference.
+</Warning>
 
 Endpoints' API-Key-Tier availabilities are written for each endpoint.
 
@@ -10,76 +13,80 @@ Endpoints' API-Key-Tier availabilities are written for each endpoint.
 
 ## **Terminology**
 
-\<Used in this API for standardization> : \<Terminology in Runes>
+_[Used in this API for standardization] : [Terminology in Runes]_
 
-* rune\_name: Non-spaced unique Rune Name
-* deploy\_txid: etching
+* rune_name: Non-spaced unique Rune Name
+* deploy_txid: etching
 * decimals: divisibility
-* per\_mint\_amount: terms.amount (each mint event mints this amount for this rune)
-* mint\_cnt: mints (count of mint events)
-* mint\_cnt\_limit: terms.cap (maximum allowed mint events for this rune)
-* premined\_supply: premine (rune amount mined while deploying the rune)
-* total\_minted\_supply: premine + mint\_cnt \* per\_mint\_amount
-* circulating\_supply: premine + mint\_cnt \* per\_mint\_amount - burned\_supply
-* mintable: mint\_cnt < mint\_cnt\_limit & (mint\_start\_block <= current\_block < mint\_end\_block)
-* auto\_upgrade: turbo (should ticker auto opt-in to new runes features)
-* output => \<txid>:\<output\_index>
-* pkscript => bitcoin ScriptPubKey
-* avg\_unit\_price\_in\_sats => Calculated by taking the median unit price of sales in last 6 hrs. If there are not enough sale in last 6 hrs, it'll look at latest several sales, if there is not enough sale on the ticker, it'll return null. Note that this is scaled by decimals to make ordering more meaningful.
-* event\_type => possible options are: input, new-allocation, mint, output, burn
+* per_mint_amount: terms.amount (each mint event mints this amount for this rune)
+* mint_cnt: mints (count of mint events)
+* mint_cnt_limit: terms.cap (maximum allowed mint events for this rune)
+* premined_supply: premine (rune amount mined while deploying the rune)
+* total_minted_supply: premine + mint_cnt \* per_mint_amount
+* circulating_supply: premine + mint_cnt \* per_mint_amount - burned_supply
+* mintable: mint_cnt &lt; mint_cnt_limit & (mint_start_block &lt;= current_block &lt; mint_end_block)
+* auto_upgrade: turbo (should ticker auto opt-in to new runes features)
+* output - `<txid>:<output_index>`
+* pkscript - bitcoin ScriptPubKey
+* avg_unit_price_in_sats - Calculated by taking the median unit price of sales in last 6 hrs. If there are not enough sale in last 6 hrs, it'll look at latest several sales, if there is not enough sale on the ticker, it'll return null. Note that this is scaled by decimals to make ordering more meaningful.
+* event_type - possible options are: input, new-allocation, mint, output, burn
 
 ## Runes Testnet4 Faucet (only on testnet)
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://testnet.api.bestinslot.xyz/v3/runes/testnet_faucet`
+**`GET`** `https://testnet.api.bestinslot.xyz/v3/runes/testnet_faucet`
 
-A testnet rune faucet that mints 1.0 (1\_0000\_0000) test rune to target address.
+A testnet rune faucet that mints 1.0 (1_0000_0000) test rune to target address.
 
 **NOTE: Limited with 10 request per 24 hours per key.**
 
-Sample query: https://testnet.api.bestinslot.xyz/v3/runes/testnet\_faucet?address=tb1qvhl8k0xu0stk956tjqx6q5ujp6tdyh24xcz0qq
+Sample query: https://testnet.api.bestinslot.xyz/v3/runes/testnet_faucet?address=tb1qvhl8k0xu0stk956tjqx6q5ujp6tdyh24xcz0qq
 
 #### Query Parameters
 
 | Name                                      | Type     | Description                    |
 | ----------------------------------------- | -------- | ------------------------------ |
-| address<mark style="color:red;">\*</mark> | `string` | Testnet Bitcoin wallet address |
+| address* | `string` | Testnet Bitcoin wallet address |
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "mint_txid": "43cec273ded990afcc681eb64da2e4884f7dc8518db01f82620dff98beaa0e49"
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Runes Tickers
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/tickers`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/tickers`
 
 Returns information about runes tickers.
 
 **NOTE:** `avg_unit_price_in_sats` is scaled by decimals to make ordering more meaningful.
 
-Sample query: https://api.bestinslot.xyz/v3/runes/tickers?sort\_by=rune\_number\&order=asc\&offset=0\&count=100
+Sample query: https://api.bestinslot.xyz/v3/runes/tickers?sort_by=rune_number&order=asc&offset=0&count=100
 
 #### Query Parameters
 
-<table><thead><tr><th width="168">Name</th><th width="232">Type</th><th>Description</th></tr></thead><tbody><tr><td>sort_by<mark style="color:red;">*</mark></td><td><code>string</code></td><td>rune_id, rune_number, rune_name, mint_cnt, total_minted_supply, burned_supply, circulating_supply, mint_progress, deploy_ts, holder_count, event_count<br><br>PRO TIER:<br>avg_unit_price_in_sats, min_listed_unit_price_in_sats, min_listed_unit_price_unisat, listed_supply, listed_supply_ratio, marketcap, total_volume</td></tr><tr><td>order<mark style="color:red;">*</mark></td><td><code>string</code></td><td>asc, desc</td></tr><tr><td>offset<mark style="color:red;">*</mark></td><td><code>int</code></td><td>0 &#x3C;= offset</td></tr><tr><td>count<mark style="color:red;">*</mark></td><td><code>int</code></td><td>20 &#x3C;= count &#x3C;= 300</td></tr><tr><td>minting_status</td><td><code>string</code></td><td>(optional)<br>set to "not_complete" for searching only the tickers with mintable = true<br><br>set to "completed" for searching only the tickers with mintable = false<br><br>leave unset to search within all tickers</td></tr></tbody></table>
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| sort_by* | `string` | rune_id, rune_number, rune_name, mint_cnt, total_minted_supply, burned_supply, circulating_supply, mint_progress, deploy_ts, holder_count, event_count. PRO TIER: avg_unit_price_in_sats, min_listed_unit_price_in_sats, min_listed_unit_price_unisat, listed_supply, listed_supply_ratio, marketcap, total_volume |
+| order* | `string` | asc, desc |
+| offset* | `int` | 0 &lt;= offset |
+| count* | `int` | 20 &lt;= count &lt;= 300 |
+| minting_status | `string` | (optional) set to "not_complete" for tickers with mintable = true, "completed" for mintable = false, leave unset to search all |
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -144,28 +151,26 @@ Sample query: https://api.bestinslot.xyz/v3/runes/tickers?sort\_by=rune\_number\
     "block_height": 847620
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
+<Tab title="429: Too Many Requests Rate limit exceeded">
 ```json
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Runes Ticker Count
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/ticker_cnt`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/ticker_cnt`
 
 Returns count of all runes tickers and mintable runes tickers
 
-Sample query: https://api.bestinslot.xyz/v3/runes/ticker\_cnt
+Sample query: https://api.bestinslot.xyz/v3/runes/ticker_cnt
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": {
@@ -175,37 +180,37 @@ Sample query: https://api.bestinslot.xyz/v3/runes/ticker\_cnt
     "block_height": 844739
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Runes Single Ticker Info
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/ticker_info`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/ticker_info`
 
 Returns information about given runes ticker.
 
-<mark style="color:orange;">NOTE: avg\_unit\_price\_in\_sats, min\_listed\_unit\_price\_in\_sats, listed\_supply, listed\_supply\_ratio, marketcap and total\_sale\_info are only available in PRO tier.</mark>
+<Note>
+avg_unit_price_in_sats, min_listed_unit_price_in_sats, listed_supply, listed_supply_ratio, marketcap and total_sale_info are only available in PRO tier.
+</Note>
 
-Sample query: https://api.bestinslot.xyz/v3/runes/ticker\_info?rune\_name=UNCOMMONGOODS
+Sample query: https://api.bestinslot.xyz/v3/runes/ticker_info?rune_name=UNCOMMONGOODS
 
 #### Query Parameters
 
 | Name         | Type     | Description                        |
 | ------------ | -------- | ---------------------------------- |
-| rune\_name   | `string` | (optional) Non-Spaced name of Rune |
-| rune\_id     | `string` | (optional) Rune ID                 |
-| rune\_number | `int`    | (optional) Rune Number             |
+| rune_name   | `string` | (optional) Non-Spaced name of Rune |
+| rune_id     | `string` | (optional) Rune ID                 |
+| rune_number | `int`    | (optional) Rune Number             |
 
-**NOTE: One of rune\_name, rune\_id or rune\_number must be specified**
+**NOTE: One of rune_name, rune_id or rune_number must be specified**
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": {
@@ -267,39 +272,37 @@ Sample query: https://api.bestinslot.xyz/v3/runes/ticker\_info?rune\_name=UNCOMM
     "block_height": 847620
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
+<Tab title="429: Too Many Requests Rate limit exceeded">
 ```json
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Get Runes Sales Information
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/sales_info`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/sales_info`
 
 Returns sales and volume information about a specific runes ticker.
 
-Sample query: https://api.bestinslot.xyz/v3/runes/sales\_info?rune\_name=SATOSHINAKAMOTO\&marketplace\_type=unisat
+Sample query: https://api.bestinslot.xyz/v3/runes/sales_info?rune_name=SATOSHINAKAMOTO&marketplace_type=unisat
 
 #### Query Parameters
 
 | Name              | Type     | Description                                                                                      |
 | ----------------- | -------- | ------------------------------------------------------------------------------------------------ |
-| rune\_name        | `string` | (optional) Non-Spaced name of Rune                                                               |
-| rune\_id          | `string` | (optional) Rune ID                                                                               |
-| rune\_number      | `int`    | (optional) Rune Number                                                                           |
-| marketplace\_type | `string` | (optional) Filter only by a given marketplace. You can find the allowed types on Constants Page. |
+| rune_name        | `string` | (optional) Non-Spaced name of Rune                                                               |
+| rune_id          | `string` | (optional) Rune ID                                                                               |
+| rune_number      | `int`    | (optional) Rune Number                                                                           |
+| marketplace_type | `string` | (optional) Filter only by a given marketplace. You can find the allowed types on Constants Page. |
 
-**NOTE: One of rune\_name, rune\_id or rune\_number must be specified**
+**NOTE: One of rune_name, rune_id or rune_number must be specified**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": {
@@ -327,33 +330,31 @@ Sample query: https://api.bestinslot.xyz/v3/runes/sales\_info?rune\_name=SATOSHI
     "block_height": 862524
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Get Runes Market Information
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/market_info`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/market_info`
 
 Returns market information about a specific runes ticker.
 
-Sample query: https://api.bestinslot.xyz/v3/runes/market\_info?rune\_name=SATOSHINAKAMOTO
+Sample query: https://api.bestinslot.xyz/v3/runes/market_info?rune_name=SATOSHINAKAMOTO
 
 #### Query Parameters
 
 | Name         | Type     | Description                        |
 | ------------ | -------- | ---------------------------------- |
-| rune\_name   | `string` | (optional) Non-Spaced name of Rune |
-| rune\_id     | `string` | (optional) Rune ID                 |
-| rune\_number | `int`    | (optional) Rune Number             |
+| rune_name   | `string` | (optional) Non-Spaced name of Rune |
+| rune_id     | `string` | (optional) Rune ID                 |
+| rune_number | `int`    | (optional) Rune Number             |
 
-**NOTE: One of rune\_name, rune\_id or rune\_number must be specified**
+**NOTE: One of rune_name, rune_id or rune_number must be specified**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": {
@@ -366,31 +367,29 @@ Sample query: https://api.bestinslot.xyz/v3/runes/market\_info?rune\_name=SATOSH
     "block_height": 841495
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Runes Listings
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/listings`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/listings`
 
 Returns listing information of a given rune.
 
-Sample query: https://api.bestinslot.xyz/v3/runes/listings?rune\_id=840000:3\&sort\_by=min\_unit\_price\&order=asc\&offset=0\&count=100
+Sample query: https://api.bestinslot.xyz/v3/runes/listings?rune_id=840000:3&sort_by=min_unit_price&order=asc&offset=0&count=100
 
 #### Query Parameters
 
-<table><thead><tr><th width="244">Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>rune_name</td><td><code>string</code></td><td>(optional) Non-Spaced name of Rune</td></tr><tr><td>rune_id</td><td><code>string</code></td><td>(optional) Rune ID</td></tr><tr><td>rune_number</td><td><code>int</code></td><td>(optional) Rune Number</td></tr><tr><td>sort_by<mark style="color:red;">*</mark></td><td><code>string</code></td><td>output, min_price, unisat_price</td></tr><tr><td>order<mark style="color:red;">*</mark></td><td><code>string</code></td><td>asc, desc</td></tr><tr><td>offset<mark style="color:red;">*</mark></td><td><code>int</code></td><td>0 &#x3C;= offset</td></tr><tr><td>count<mark style="color:red;">*</mark></td><td><code>int</code></td><td>20 &#x3C;= count &#x3C;= 100</td></tr></tbody></table>
+<table><thead><tr><th width="244">Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>rune_name</td><td><code>string</code></td><td>(optional) Non-Spaced name of Rune</td></tr><tr><td>rune_id</td><td><code>string</code></td><td>(optional) Rune ID</td></tr><tr><td>rune_number</td><td><code>int</code></td><td>(optional) Rune Number</td></tr><tr><td>sort_by*</td><td><code>string</code></td><td>output, min_price, unisat_price</td></tr><tr><td>order*</td><td><code>string</code></td><td>asc, desc</td></tr><tr><td>offset*</td><td><code>int</code></td><td>0 &lt;= offset</td></tr><tr><td>count*</td><td><code>int</code></td><td>20 &lt;= count &lt;= 100</td></tr></tbody></table>
 
-**NOTE: One of rune\_name, rune\_id or rune\_number must be specified.**
+**NOTE: One of rune_name, rune_id or rune_number must be specified.**
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -408,39 +407,37 @@ Sample query: https://api.bestinslot.xyz/v3/runes/listings?rune\_id=840000:3\&so
     "block_height": 840350
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Runes Holders
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/holders`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/holders`
 
 Returns balances of holders of a given runes ticker.
 
-Sample query: https://api.bestinslot.xyz/v3/runes/holders?rune\_name=UNCOMMONGOODS\&sort\_by=balance\&order=desc\&count=500\&offset=0
+Sample query: https://api.bestinslot.xyz/v3/runes/holders?rune_name=UNCOMMONGOODS&sort_by=balance&order=desc&count=500&offset=0
 
 #### Query Parameters
 
 | Name                                       | Type     | Description                            |
 | ------------------------------------------ | -------- | -------------------------------------- |
-| rune\_name                                 | `string` | (optional) Non-Spaced name of Rune     |
-| rune\_id                                   | `string` | (optional) Rune ID                     |
-| rune\_number                               | int      | (optional) Rune Number                 |
-| sort\_by<mark style="color:red;">\*</mark> | `string` | currently only option is `balance`     |
-| order<mark style="color:red;">\*</mark>    | `string` | asc, desc                              |
-| offset<mark style="color:red;">\*</mark>   | `int`    | 0 <= offset                            |
-| count<mark style="color:red;">\*</mark>    | `int`    | 20 <= count <= 500 (5000 for PRO Keys) |
+| rune_name                                 | `string` | (optional) Non-Spaced name of Rune     |
+| rune_id                                   | `string` | (optional) Rune ID                     |
+| rune_number                               | int      | (optional) Rune Number                 |
+| sort_by* | `string` | currently only option is `balance`     |
+| order*    | `string` | asc, desc                              |
+| offset*   | `int`    | 0 &lt;= offset                            |
+| count*    | `int`    | 20 &lt;= count &lt;= 500 (5000 for PRO Keys) |
 
-**NOTE: One of rune\_name, rune\_id or rune\_number must be specified**
+**NOTE: One of rune_name, rune_id or rune_number must be specified**
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -458,35 +455,30 @@ Sample query: https://api.bestinslot.xyz/v3/runes/holders?rune\_name=UNCOMMONGOO
     "block_height": 840523
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Runes Single Output Info
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/output_info`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/output_info`
 
 Returns runes information about given bitcoin output.
 
-Sample query: https://api.bestinslot.xyz/v3/runes/output\_info?output=314e5e53024ec5860bd2fa2a4e85db2fc9097fcf58caa63f253bb4f86ad4b412:1
+Sample query: https://api.bestinslot.xyz/v3/runes/output_info?output=314e5e53024ec5860bd2fa2a4e85db2fc9097fcf58caa63f253bb4f86ad4b412:1
 
 #### Query Parameters
 
 | Name                                     | Type     | Description                         |
 | ---------------------------------------- | -------- | ----------------------------------- |
-| output<mark style="color:red;">\*</mark> | `string` | Outpoint to check runes information |
+| output* | `string` | Outpoint to check runes information |
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": {
@@ -513,20 +505,15 @@ Sample query: https://api.bestinslot.xyz/v3/runes/output\_info?output=314e5e5302
     "block_height": 840523
 }
 ```
-{% endtab %}
+</Tab>
 
-{% tab title="429: Too Many Requests Rate limit exceeded" %}
-
-{% endtab %}
-{% endtabs %}
-
-
+</Tabs>
 
 ## Runes Batch Output Info
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:green;">`POST`</mark> `https://api.bestinslot.xyz/v3/runes/batch_output_info`
+**`POST`** `https://api.bestinslot.xyz/v3/runes/batch_output_info`
 
 Returns runes information about given bitcoin outputs.
 
@@ -535,21 +522,21 @@ url: \
 `https://api.bestinslot.xyz/v3/runes/batch_output_info`
 
 data: \
-`{ "queries": [ "314e5e53024ec5860bd2fa2a4e85db2fc9097fcf58caa63f253bb4f86ad4b412:1", "0979edfb33fa380fb8c80e53809e9d865169ac6857688b31446d577d5f6df869:1", "200380702f43b2a6403bd9576c48e74e7cf184d5ead280eaa25a2d71be9cb2c8:1" ] }`
+`&#123; "queries": [ "314e5e53024ec5860bd2fa2a4e85db2fc9097fcf58caa63f253bb4f86ad4b412:1", "0979edfb33fa380fb8c80e53809e9d865169ac6857688b31446d577d5f6df869:1", "200380702f43b2a6403bd9576c48e74e7cf184d5ead280eaa25a2d71be9cb2c8:1" ] &#125;`
 
 headers: \
-`{ "Content-Type":"application/json", "x-api-key":"...." }`
+`&#123; "Content-Type":"application/json", "x-api-key":"...." &#125;`
 
 #### Request Body
 
 | Name                                      | Type    | Description                                         |
 | ----------------------------------------- | ------- | --------------------------------------------------- |
-| queries<mark style="color:red;">\*</mark> | `array` | <p>Array of outpoint strings<br>Max length: 100</p> |
+| queries* | `array` | Array of outpoint strings Max length: 100 |
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -579,36 +566,34 @@ headers: \
     "block_height": 840350
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Runes Wallet Balances
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/wallet_balances`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/wallet_balances`
 
 Returns runes balance information about given bitcoin wallet address or pkscript.
 
 **NOTE:** `avg_unit_price_in_sats` and `min_listed_unit_price_in_sats` is scaled by decimals.
 
-Sample query: https://api.bestinslot.xyz/v3/runes/wallet\_balances?address=tb1pd368q84tuark4naym2u5382p59jkd27nw5vu5s44uz8dwdlrcwhqzdl2l2
+Sample query: https://api.bestinslot.xyz/v3/runes/wallet_balances?address=tb1pd368q84tuark4naym2u5382p59jkd27nw5vu5s44uz8dwdlrcwhqzdl2l2
 
 #### Query Parameters
 
 | Name     | Type     | Description                         |
 | -------- | -------- | ----------------------------------- |
 | address  | `string` | (optional) Bitcoin wallet address   |
-| pkscript | `string` | (optional) Bitcoin script\_pub\_key |
+| pkscript | `string` | (optional) Bitcoin script_pub_key |
 
 **NOTE: One of address or pkscript must be specified**
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -629,31 +614,29 @@ Sample query: https://api.bestinslot.xyz/v3/runes/wallet\_balances?address=tb1pd
     "block_height": 840350
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Runes Wallet Valid Outputs
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/wallet_valid_outputs`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/wallet_valid_outputs`
 
 Returns unspent output information of a given wallet.
 
-Sample query: https://api.bestinslot.xyz/v3/runes/wallet\_valid\_outputs?pkscript=51206c74701eabe7476acfa4dab9489d41a16566abd37519ca42b5e08ed737e3c3ae\&sort\_by=output\&order=asc\&offset=0\&count=2000
+Sample query: https://api.bestinslot.xyz/v3/runes/wallet_valid_outputs?pkscript=51206c74701eabe7476acfa4dab9489d41a16566abd37519ca42b5e08ed737e3c3ae&sort_by=output&order=asc&offset=0&count=2000
 
 #### Query Parameters
 
-<table><thead><tr><th width="244">Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>address</td><td><code>string</code></td><td>(optional) Bitcoin wallet address</td></tr><tr><td>pkscript</td><td><code>string</code></td><td>(optional) Bitcoin script_pub_key</td></tr><tr><td>sort_by<mark style="color:red;">*</mark></td><td><code>string</code></td><td>output, min_price, unisat_price</td></tr><tr><td>order<mark style="color:red;">*</mark></td><td><code>string</code></td><td>asc, desc</td></tr><tr><td>offset<mark style="color:red;">*</mark></td><td><code>int</code></td><td>0 &#x3C;= offset</td></tr><tr><td>count<mark style="color:red;">*</mark></td><td><code>int</code></td><td>20 &#x3C;= count &#x3C;= 2000</td></tr></tbody></table>
+<table><thead><tr><th width="244">Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>address</td><td><code>string</code></td><td>(optional) Bitcoin wallet address</td></tr><tr><td>pkscript</td><td><code>string</code></td><td>(optional) Bitcoin script_pub_key</td></tr><tr><td>sort_by*</td><td><code>string</code></td><td>output, min_price, unisat_price</td></tr><tr><td>order*</td><td><code>string</code></td><td>asc, desc</td></tr><tr><td>offset*</td><td><code>int</code></td><td>0 &lt;= offset</td></tr><tr><td>count*</td><td><code>int</code></td><td>20 &lt;= count &lt;= 2000</td></tr></tbody></table>
 
 **NOTE: One of address or pkscript must be specified**
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -684,31 +667,29 @@ Sample query: https://api.bestinslot.xyz/v3/runes/wallet\_valid\_outputs?pkscrip
     "block_height": 840350
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Runes Wallet Valid Outputs Single Rune
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/wallet_valid_outputs_single_rune`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/wallet_valid_outputs_single_rune`
 
 Returns unspent output information of a given wallet of a given rune.
 
-Sample query: https://api.bestinslot.xyz/v3/runes/wallet\_valid\_outputs\_single\_rune?address=bc1paa9fl7ae5cnlf9dr7gj0p4egga5fqxvgz0vhjd07h0znnf9xvz8qfsw3e8\&sort\_by=min\_price\&order=asc\&offset=0\&count=2000\&rune\_id=840000:3
+Sample query: https://api.bestinslot.xyz/v3/runes/wallet_valid_outputs_single_rune?address=bc1paa9fl7ae5cnlf9dr7gj0p4egga5fqxvgz0vhjd07h0znnf9xvz8qfsw3e8&sort_by=min_price&order=asc&offset=0&count=2000&rune_id=840000:3
 
 #### Query Parameters
 
-<table><thead><tr><th width="244">Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>rune_name</td><td><code>string</code></td><td>(optional) Non-Spaced name of Rune</td></tr><tr><td>rune_id</td><td><code>string</code></td><td>(optional) Rune ID</td></tr><tr><td>rune_number</td><td><code>int</code></td><td>(optional) Rune Number</td></tr><tr><td>address</td><td><code>string</code></td><td>(optional) Bitcoin wallet address</td></tr><tr><td>pkscript</td><td><code>string</code></td><td>(optional) Bitcoin script_pub_key</td></tr><tr><td>sort_by<mark style="color:red;">*</mark></td><td><code>string</code></td><td>output, min_price, unisat_price</td></tr><tr><td>order<mark style="color:red;">*</mark></td><td><code>string</code></td><td>asc, desc</td></tr><tr><td>offset<mark style="color:red;">*</mark></td><td><code>int</code></td><td>0 &#x3C;= offset</td></tr><tr><td>count<mark style="color:red;">*</mark></td><td><code>int</code></td><td>20 &#x3C;= count &#x3C;= 2000</td></tr></tbody></table>
+<table><thead><tr><th width="244">Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>rune_name</td><td><code>string</code></td><td>(optional) Non-Spaced name of Rune</td></tr><tr><td>rune_id</td><td><code>string</code></td><td>(optional) Rune ID</td></tr><tr><td>rune_number</td><td><code>int</code></td><td>(optional) Rune Number</td></tr><tr><td>address</td><td><code>string</code></td><td>(optional) Bitcoin wallet address</td></tr><tr><td>pkscript</td><td><code>string</code></td><td>(optional) Bitcoin script_pub_key</td></tr><tr><td>sort_by*</td><td><code>string</code></td><td>output, min_price, unisat_price</td></tr><tr><td>order*</td><td><code>string</code></td><td>asc, desc</td></tr><tr><td>offset*</td><td><code>int</code></td><td>0 &lt;= offset</td></tr><tr><td>count*</td><td><code>int</code></td><td>20 &lt;= count &lt;= 2000</td></tr></tbody></table>
 
-**NOTE: One of address or pkscript must be specified, one of rune\_name, rune\_id or rune\_number must be specified**
+**NOTE: One of address or pkscript must be specified, one of rune_name, rune_id or rune_number must be specified**
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -742,39 +723,37 @@ Sample query: https://api.bestinslot.xyz/v3/runes/wallet\_valid\_outputs\_single
     "block_height": 840350
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Runes Valid Outputs
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/valid_outputs`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/valid_outputs`
 
 Returns unspent output information of a given ticker.
 
-Sample query: https://api.bestinslot.xyz/v3/runes/valid\_outputs?rune\_name=UNCOMMONGOODS\&sort\_by=output\&order=asc\&offset=0\&count=2000
+Sample query: https://api.bestinslot.xyz/v3/runes/valid_outputs?rune_name=UNCOMMONGOODS&sort_by=output&order=asc&offset=0&count=2000
 
 #### Query Parameters
 
 | Name                                       | Type     | Description                                                                      |
 | ------------------------------------------ | -------- | -------------------------------------------------------------------------------- |
-| rune\_name                                 | `string` | (optional) Non-Spaced name of Rune                                               |
-| rune\_id                                   | `string` | (optional) Rune ID                                                               |
-| rune\_number                               | `int`    | (optional) Rune Number                                                           |
-| sort\_by<mark style="color:red;">\*</mark> | `string` | output, amount, min\_price, min\_unit\_price, unisat\_price, unisat\_unit\_price |
-| order<mark style="color:red;">\*</mark>    | `string` | asc, desc                                                                        |
-| offset<mark style="color:red;">\*</mark>   | `int`    | 0 <= offset                                                                      |
-| count<mark style="color:red;">\*</mark>    | `int`    | 20 <= count <= 2000                                                              |
+| rune_name                                 | `string` | (optional) Non-Spaced name of Rune                                               |
+| rune_id                                   | `string` | (optional) Rune ID                                                               |
+| rune_number                               | `int`    | (optional) Rune Number                                                           |
+| sort_by* | `string` | output, amount, min_price, min_unit_price, unisat_price, unisat_unit_price |
+| order*    | `string` | asc, desc                                                                        |
+| offset*   | `int`    | 0 &lt;= offset                                                                      |
+| count*    | `int`    | 20 &lt;= count &lt;= 2000                                                              |
 
-**NOTE: One of rune\_name, rune\_id or rune\_number must be specified**
+**NOTE: One of rune_name, rune_id or rune_number must be specified**
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -808,16 +787,14 @@ Sample query: https://api.bestinslot.xyz/v3/runes/valid\_outputs?rune\_name=UNCO
     "block_height": 840523
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Runes Wallet Activity
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/wallet_activity`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/wallet_activity`
 
 Returns runes activity of a given wallet. If the given wallet is involved in a runes transaction, all activity in the transaction will be returned (even if that activity is an input/output to a different wallet)
 
@@ -825,18 +802,18 @@ The endpoint includes an optional rune filter. You can leave the parameters `run
 
 If optional `runes_filter_only_wallet` parameter is set to true, the endpoint only returns the runes events with the selected wallet. Otherwise it also includes the other runes events in the transaction.
 
-Sample query: https://api.bestinslot.xyz/v3/runes/wallet\_activity?pkscript=51206c74701eabe7476acfa4dab9489d41a16566abd37519ca42b5e08ed737e3c3ae\&sort\_by=ts\&order=desc\&offset=0\&count=2000
+Sample query: https://api.bestinslot.xyz/v3/runes/wallet_activity?pkscript=51206c74701eabe7476acfa4dab9489d41a16566abd37519ca42b5e08ed737e3c3ae&sort_by=ts&order=desc&offset=0&count=2000
 
 #### Query Parameters
 
-<table><thead><tr><th width="244">Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>address</td><td><code>string</code></td><td>(optional) Bitcoin wallet address</td></tr><tr><td>pkscript</td><td><code>string</code></td><td>(optional) Bitcoin script_pub_key</td></tr><tr><td>rune_name</td><td><code>string</code></td><td>(optional) Non-Spaced name of Rune</td></tr><tr><td>rune_id</td><td><code>string</code></td><td>(optional) Rune ID</td></tr><tr><td>rune_number</td><td><code>int</code></td><td>(optional) Rune Number</td></tr><tr><td>sort_by<mark style="color:red;">*</mark></td><td><code>string</code></td><td>currently only option is <code>ts</code> (timestamp)</td></tr><tr><td>order<mark style="color:red;">*</mark></td><td><code>string</code></td><td>asc, desc</td></tr><tr><td>offset<mark style="color:red;">*</mark></td><td><code>int</code></td><td>0 &#x3C;= offset</td></tr><tr><td>count<mark style="color:red;">*</mark></td><td><code>int</code></td><td>20 &#x3C;= count &#x3C;= 2000</td></tr><tr><td>runes_filter_only_wallet</td><td><code>string</code></td><td>(optional) "true" or "false"</td></tr></tbody></table>
+<table><thead><tr><th width="244">Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>address</td><td><code>string</code></td><td>(optional) Bitcoin wallet address</td></tr><tr><td>pkscript</td><td><code>string</code></td><td>(optional) Bitcoin script_pub_key</td></tr><tr><td>rune_name</td><td><code>string</code></td><td>(optional) Non-Spaced name of Rune</td></tr><tr><td>rune_id</td><td><code>string</code></td><td>(optional) Rune ID</td></tr><tr><td>rune_number</td><td><code>int</code></td><td>(optional) Rune Number</td></tr><tr><td>sort_by*</td><td><code>string</code></td><td>currently only option is <code>ts</code> (timestamp)</td></tr><tr><td>order*</td><td><code>string</code></td><td>asc, desc</td></tr><tr><td>offset*</td><td><code>int</code></td><td>0 &lt;= offset</td></tr><tr><td>count*</td><td><code>int</code></td><td>20 &lt;= count &lt;= 2000</td></tr><tr><td>runes_filter_only_wallet</td><td><code>string</code></td><td>(optional) "true" or "false"</td></tr></tbody></table>
 
 **NOTE: One of address or pkscript must be specified**
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -884,39 +861,37 @@ Sample query: https://api.bestinslot.xyz/v3/runes/wallet\_activity?pkscript=5120
     "block_height": 840350
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Runes Activity of a Ticker
 
-_<mark style="color:blue;">Included in: Pro, Dedicated</mark>_
+_Included in: Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/activity`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/activity`
 
 Returns activity of a given ticker.
 
-Sample query: https://api.bestinslot.xyz/v3/runes/activity?rune\_name=UNCOMMONGOODS\&sort\_by=ts\&order=desc\&offset=0\&count=2000
+Sample query: https://api.bestinslot.xyz/v3/runes/activity?rune_name=UNCOMMONGOODS&sort_by=ts&order=desc&offset=0&count=2000
 
 #### Query Parameters
 
 | Name                                       | Type     | Description                        |
 | ------------------------------------------ | -------- | ---------------------------------- |
-| rune\_name                                 | `string` | (optional) Non-Spaced name of Rune |
-| rune\_id                                   | `string` | (optional) Rune ID                 |
-| rune\_number                               | `int`    | (optional) Rune Number             |
-| sort\_by<mark style="color:red;">\*</mark> | `string` | output, amount                     |
-| order<mark style="color:red;">\*</mark>    | `string` | asc, desc                          |
-| offset<mark style="color:red;">\*</mark>   | `int`    | 0 <= offset                        |
-| count<mark style="color:red;">\*</mark>    | `int`    | 20 <= count <= 2000                |
+| rune_name                                 | `string` | (optional) Non-Spaced name of Rune |
+| rune_id                                   | `string` | (optional) Rune ID                 |
+| rune_number                               | `int`    | (optional) Rune Number             |
+| sort_by* | `string` | output, amount                     |
+| order*    | `string` | asc, desc                          |
+| offset*   | `int`    | 0 &lt;= offset                        |
+| count*    | `int`    | 20 &lt;= count &lt;= 2000                |
 
-**NOTE: One of rune\_name, rune\_id or rune\_number must be specified**
+**NOTE: One of rune_name, rune_id or rune_number must be specified**
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -960,29 +935,27 @@ Sample query: https://api.bestinslot.xyz/v3/runes/activity?rune\_name=UNCOMMONGO
     "block_height": 840350
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Runes Activity in a Single Tx
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/events_on_tx`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/events_on_tx`
 
 Returns runes activity on a given bitcoin transaction.
 
-Sample query: https://api.bestinslot.xyz/v3/runes/events\_on\_tx?txid=e49f0912f94b915c0dd12b7970083b348945c2fc7bc01a21e0bfa403827607cf
+Sample query: https://api.bestinslot.xyz/v3/runes/events_on_tx?txid=e49f0912f94b915c0dd12b7970083b348945c2fc7bc01a21e0bfa403827607cf
 
 #### Query Parameters
 
-<table><thead><tr><th width="244">Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>txid<mark style="color:red;">*</mark></td><td><code>string</code></td><td>Bitcoin txid</td></tr></tbody></table>
+<table><thead><tr><th width="244">Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>txid*</td><td><code>string</code></td><td>Bitcoin txid</td></tr></tbody></table>
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -1025,36 +998,34 @@ Sample query: https://api.bestinslot.xyz/v3/runes/events\_on\_tx?txid=e49f0912f9
     "block_height": 840350
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Runes Historical Total Supply
 
-_<mark style="color:blue;">Included in: Basic, Pro, Dedicated</mark>_
+_Included in: Basic, Pro, Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/historical_total_supply`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/historical_total_supply`
 
 Returns historical total supply for selected rune in selected block height.
 
-Sample query: https://api.bestinslot.xyz/v3/runes/historical\_total\_supply?rune\_name=UNCOMMONGOODS\&block\_height=860000
+Sample query: https://api.bestinslot.xyz/v3/runes/historical_total_supply?rune_name=UNCOMMONGOODS&block_height=860000
 
 #### Query Parameters
 
 | Name                                            | Type     | Description                        |
 | ----------------------------------------------- | -------- | ---------------------------------- |
-| rune\_name                                      | `string` | (optional) Non-Spaced name of Rune |
-| rune\_id                                        | `string` | (optional) Rune ID                 |
-| rune\_number                                    | `int`    | (optional) Rune Number             |
-| block\_height<mark style="color:red;">\*</mark> | `int`    | Bitcoin block height               |
+| rune_name                                      | `string` | (optional) Non-Spaced name of Rune |
+| rune_id                                        | `string` | (optional) Rune ID                 |
+| rune_number                                    | `int`    | (optional) Rune Number             |
+| block_height* | `int`    | Bitcoin block height               |
 
-**NOTE: One of rune\_name, rune\_id or rune\_number must be specified**
+**NOTE: One of rune_name, rune_id or rune_number must be specified**
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": {
@@ -1066,31 +1037,29 @@ Sample query: https://api.bestinslot.xyz/v3/runes/historical\_total\_supply?rune
     "block_height": 889396
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Runes All Activity on Block Height
 
-_<mark style="color:blue;">Included in: Enterprise, Dedicated with Enterprise Endpoints</mark>_
+_Included in: Enterprise, Dedicated with Enterprise Endpoints_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/activity_on_block`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/activity_on_block`
 
 Returns all runes activity in a given block height.
 
-Sample query: https://api.bestinslot.xyz/v3/runes/activity\_on\_block?block\_height=840000
+Sample query: https://api.bestinslot.xyz/v3/runes/activity_on_block?block_height=840000
 
 #### Query Parameters
 
 | Name                                            | Type     | Description          |
 | ----------------------------------------------- | -------- | -------------------- |
-| block\_height<mark style="color:red;">\*</mark> | `string` | Bitcoin block height |
+| block_height* | `string` | Bitcoin block height |
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -1149,33 +1118,33 @@ Sample query: https://api.bestinslot.xyz/v3/runes/activity\_on\_block?block\_hei
     "block_height": 2585298
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Runes All ID Name Pairs
 
-_<mark style="color:blue;">Included in: Enterprise, Dedicated with Enterprise Endpoints</mark>_
+_Included in: Enterprise, Dedicated with Enterprise Endpoints_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/all_id_name_pairs`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/all_id_name_pairs`
 
 Returns all runes id-name pairs
 
-<mark style="color:orange;">**NOTE:**</mark> If send\_urls is set to true, we'll also return content and render urls for rune icon. Response will include `render_prefix, render_suffix, content_prefix, content_suffix`  and `r` and `ic` fields in data array. `r` denotes if render is available and urls are constructed using `prefix + ic + suffix`.
+<Note>
+If send_urls is set to true, we'll also return content and render urls for rune icon. Response will include `render_prefix, render_suffix, content_prefix, content_suffix`  and `r` and `ic` fields in data array. `r` denotes if render is available and urls are constructed using `prefix + ic + suffix`.
+</Note>
 
-Sample query: https://api.bestinslot.xyz/v3/runes/all\_id\_name\_pairs
+Sample query: https://api.bestinslot.xyz/v3/runes/all_id_name_pairs
 
 #### Query Parameters
 
 | Name       | Type     | Description                  |
 | ---------- | -------- | ---------------------------- |
-| send\_urls | `string` | (optional) "true" or "false" |
+| send_urls | `string` | (optional) "true" or "false" |
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -1194,42 +1163,40 @@ Sample query: https://api.bestinslot.xyz/v3/runes/all\_id\_name\_pairs
     "block_height": 862525
 }
 ```
-{% endtab %}
-{% endtabs %}
-
-
+</Tab>
+</Tabs>
 
 ## Runes Historical Prices
 
-_<mark style="color:blue;">Included in: Dedicated</mark>_
+_Included in: Dedicated_
 
-<mark style="color:blue;">`GET`</mark> `https://api.bestinslot.xyz/v3/runes/historical_prices`
+**`GET`** `https://api.bestinslot.xyz/v3/runes/historical_prices`
 
 Returns all historical prices for selected rune
 
 If granularity is set to 1d, it'll return the average price for the day.
 
-Sample query: https://api.bestinslot.xyz/v3/runes/historical\_prices?sort\_by=ts\&order=desc\&offset=0\&count=2000\&rune\_id=1:0
+Sample query: https://api.bestinslot.xyz/v3/runes/historical_prices?sort_by=ts&order=desc&offset=0&count=2000&rune_id=1:0
 
 #### Query Parameters
 
 | Name                                       | Type     | Description                        |
 | ------------------------------------------ | -------- | ---------------------------------- |
-| rune\_name                                 | `string` | (optional) Non-Spaced name of Rune |
-| rune\_id                                   | `string` | (optional) Rune ID                 |
-| rune\_number                               | `int`    | (optional) Rune Number             |
-| sort\_by<mark style="color:red;">\*</mark> | `string` | ts                                 |
-| order<mark style="color:red;">\*</mark>    | `string` | asc, desc                          |
-| offset<mark style="color:red;">\*</mark>   | `int`    | 0 <= offset                        |
-| count<mark style="color:red;">\*</mark>    | `int`    | 20 <= count <= 2000                |
+| rune_name                                 | `string` | (optional) Non-Spaced name of Rune |
+| rune_id                                   | `string` | (optional) Rune ID                 |
+| rune_number                               | `int`    | (optional) Rune Number             |
+| sort_by* | `string` | ts                                 |
+| order*    | `string` | asc, desc                          |
+| offset*   | `int`    | 0 &lt;= offset                        |
+| count*    | `int`    | 20 &lt;= count &lt;= 2000                |
 | granularity                                | `string` | (Optional) "1h" or "1d"            |
 
-**NOTE: One of rune\_name, rune\_id or rune\_number must be specified**
+**NOTE: One of rune_name, rune_id or rune_number must be specified**
 
 **Response**
 
-{% tabs %}
-{% tab title="200: OK Success" %}
+<Tabs>
+<Tab title="200: OK Success">
 ```json
 {
     "data": [
@@ -1273,5 +1240,5 @@ Sample query: https://api.bestinslot.xyz/v3/runes/historical\_prices?sort\_by=ts
     "block_height": 862525
 }
 ```
-{% endtab %}
-{% endtabs %}
+</Tab>
+</Tabs>

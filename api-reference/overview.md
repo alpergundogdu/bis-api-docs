@@ -1,4 +1,14 @@
-# Ordinals & BRC-20 & Runes & Bitmap V3 API (mainnet+testnet+signet)
+---
+title: "Overview"
+---
+
+<Warning>
+  **This API has been retired.** The hosted endpoints at `api.bestinslot.xyz` are no longer operated, and new API keys are not being issued.
+
+  Run [OPI (Open Protocol Indexer)](https://github.com/bestinslot-xyz/OPI) instead — our open-source, self-hosted indexer for BRC-20, Bitmap and SNS, with a REST API per module. See the [introduction](/docs/introduction) for what it covers and what you need to run it.
+
+  The pages below are kept online for historical reference only.
+</Warning>
 
 ### Rate Limiting
 
@@ -31,7 +41,7 @@ curl --location 'https://api.bestinslot.xyz/v3/brc20/ticker_info?ticker=ordi' \
 }
 ```
 
-Here, block\_height in the response indicates the **latest indexed** block height.
+Here, block_height in the response indicates the **latest indexed** block height.
 
 ### Testnet & Signet API
 
@@ -39,44 +49,13 @@ To use our full API running on Bitcoin Testnet4 or Signet, just use `https://tes
 
 ## Categories
 
-{% content-ref url="mempool.md" %}
-[mempool.md](mempool.md)
-{% endcontent-ref %}
-
-{% content-ref url="collections.md" %}
-[collections.md](collections.md)
-{% endcontent-ref %}
-
-{% content-ref url="wallets.md" %}
-[wallets.md](wallets.md)
-{% endcontent-ref %}
-
-{% content-ref url="inscriptions.md" %}
-[inscriptions.md](inscriptions.md)
-{% endcontent-ref %}
-
-{% content-ref url="sats-names.md" %}
-[sats-names.md](sats-names.md)
-{% endcontent-ref %}
-
-{% content-ref url="brc-20.md" %}
-[brc-20.md](brc-20.md)
-{% endcontent-ref %}
-
-{% content-ref url="runes.md" %}
-[runes.md](runes.md)
-{% endcontent-ref %}
-
-{% content-ref url="bitmap.md" %}
-[bitmap.md](bitmap.md)
-{% endcontent-ref %}
-
-{% content-ref url="bip-322.md" %}
-[bip-322.md](bip-322.md)
-{% endcontent-ref %}
-
-
-
-{% content-ref url="changelog.md" %}
-[changelog.md](changelog.md)
-{% endcontent-ref %}
+- [Mempool](/api-reference/mempool)
+- [Collections](/api-reference/collections)
+- [Wallets](/api-reference/wallets)
+- [Inscriptions](/api-reference/inscriptions)
+- [Sats Names](/api-reference/sats-names)
+- [BRC-20](/api-reference/brc-20)
+- [Runes](/api-reference/runes)
+- [Bitmap](/api-reference/bitmap)
+- [BIP-322](/api-reference/bip-322)
+- [Changelog](/api-reference/api-changelog)
